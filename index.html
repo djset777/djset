@@ -161,7 +161,30 @@
     border:1.2px solid var(--gold);border-radius:3px;padding:0.75em;cursor:pointer;transition:all .2s;}
   .btn-line:hover{background:rgba(212,175,55,0.12);}
   .lookup-state{font-style:italic;font-size:11.5pt;color:var(--teal);text-align:center;margin-top:0.9rem;min-height:1.2em;}
+  .ac-list{list-style:none;margin:0.5rem 0 0;padding:0.3rem;display:none;border:1px solid rgba(232,220,196,0.3);
+    border-radius:3px;background:rgba(232,220,196,0.06);}
+  .ac-list.show{display:block;}
+  .ac-list li{font-family:'Cormorant Garamond',serif;font-size:13pt;color:var(--wood);padding:0.55em 0.75em;
+    border-radius:2px;cursor:pointer;transition:background .15s;}
+  .ac-list li.act,.ac-list li:hover{background:rgba(232,220,196,0.12);}
+  .ac-list mark{background:none;color:var(--gold);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
+  #findBtn{margin-top:-0.4rem;}
+  .rsvp-panel #findBtn{color:var(--wood);}
   #party{display:none;margin-top:2rem;}
+  #saved{display:none;margin-top:2rem;text-align:center;}
+  #saved.show{display:block;}
+  .saved-kick{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13pt;color:var(--wood);opacity:0.85;margin-bottom:0.5rem;}
+  .saved-list{list-style:none;margin:0 0 1.2rem;padding:0;text-align:left;}
+  .saved-list li{display:flex;justify-content:space-between;align-items:baseline;gap:0.8rem;padding:0.9rem 0;
+    border-top:1px solid rgba(232,220,196,0.18);font-size:14pt;color:var(--wood);}
+  .saved-list li:first-child{border-top:none;}
+  .saved-list .ans{font-family:'Cormorant SC',serif;font-weight:600;font-size:11.5pt;letter-spacing:0.06em;color:var(--gold);white-space:nowrap;}
+  .saved-when{font-style:italic;font-size:11.5pt;color:var(--wood);opacity:0.75;margin-bottom:1.4rem;}
+  .relook{display:none;margin:1.6rem auto 0;background:none;border:none;font-family:'Cormorant Garamond',serif;
+    font-style:italic;font-size:11.5pt;color:var(--wood);opacity:0.8;text-decoration:underline;
+    text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;}
+  .relook.show{display:block;}
+  .relook:hover{opacity:1;}
   #party.show{display:block;}
   .party-name{font-family:'Cormorant SC',serif;font-weight:400;font-size:15pt;letter-spacing:0.08em;
     text-align:center;color:var(--teal);margin-bottom:1.4rem;}
@@ -192,7 +215,8 @@
   .rsvp-panel{background:var(--teal);border-radius:6px;padding:2.6rem 1.7rem;box-shadow:0 20px 48px rgba(1,38,31,.24);}
   .rsvp-panel .kick{color:var(--wood);opacity:0.7;}
   .rsvp-panel .stitle,.rsvp-panel .deadline,.rsvp-panel .flabel,.rsvp-panel .member-name,.rsvp-panel .decline,.rsvp-panel .lookup-state{color:var(--wood);}
-  .rsvp-panel .party-name{color:var(--gold);}
+  .rsvp-panel .party-name{color:var(--gold);font-weight:600;}
+  .rsvp-panel .stitle-pair .s1,.rsvp-panel .stitle-pair .s2{color:var(--wood);}
   .rsvp-panel .inp{color:var(--wood);border-color:rgba(232,220,196,0.4);}
   .rsvp-panel .inp::placeholder{color:rgba(232,220,196,0.45);}
   .rsvp-panel .inp:focus{border-color:var(--gold);}
@@ -200,6 +224,31 @@
   .rsvp-panel .yn button,.rsvp-panel .toggle2 button{color:var(--wood);border-color:rgba(232,220,196,0.4);}
   .rsvp-panel .yn button.on,.rsvp-panel .toggle2 button.on{background:var(--gold);color:var(--teal);border-color:var(--gold);}
   .rsvp-panel .submit{background:var(--gold);color:var(--teal);}
+  /* ── RSVP type system: four roles only ──
+     1 title    the shared serif + script pair (33pt), unchanged
+     2 label    Cormorant SC 600 · 10.5pt · 0.12em · lowercase   (kicker, deadline, field labels, every button, coming/not coming, sent date)
+     3 heading  Cormorant SC 600 · 13pt · 0.08em · gold          (party name only)
+     3b question Cormorant SC 400 · 13pt · 0.06em                 (field labels / questions)
+     4 body     Cormorant Garamond 400 · 13pt                     (names, inputs, messages; italic = the site speaking to the guest)
+     one muted level: opacity 0.7, for secondary lines only */
+  .rsvp-panel .kick,.rsvp-panel .deadline,.rsvp-panel .btn-line,.rsvp-panel .submit,
+  .rsvp-panel .yn button,.rsvp-panel .toggle2 button,.rsvp-panel .saved-list .ans,.rsvp-panel .saved-when{
+    font-family:'Cormorant SC',serif;font-weight:600;font-size:10.5pt;letter-spacing:0.12em;
+    text-transform:lowercase;font-style:normal;}
+  .rsvp-panel .kick,.rsvp-panel .saved-when{opacity:0.7;}
+  .rsvp-panel .deadline{margin:0.9rem 0 2.2rem;}
+  .rsvp-panel .party-name{font-family:'Cormorant SC',serif;font-weight:600;font-size:13pt;letter-spacing:0.08em;}
+  .rsvp-panel .flabel{font-family:'Cormorant SC',serif;font-weight:400;font-size:13pt;letter-spacing:0.06em;
+    text-transform:lowercase;font-style:normal;line-height:1.35;margin-bottom:0.6rem;}
+  .rsvp-panel .member-name,.rsvp-panel .saved-list li,.rsvp-panel .inp,.rsvp-panel .lookup-state,
+  .rsvp-panel .saved-kick,.rsvp-panel .decline,.rsvp-panel .status,.rsvp-panel .relook{
+    font-family:'Cormorant Garamond',serif;font-weight:400;font-size:13pt;letter-spacing:0;}
+  .rsvp-panel .lookup-state,.rsvp-panel .saved-kick,.rsvp-panel .decline,.rsvp-panel .status,.rsvp-panel .relook{font-style:italic;}
+  .rsvp-panel .saved-kick{opacity:1;margin-bottom:0;}
+  #priorNote{margin-bottom:1.4rem;}
+  #savedKick{margin:-0.6rem 0 1.4rem;}
+  #priorNote{margin-top:-0.6rem;}
+  .rsvp-panel .relook{opacity:0.7;}
 
   /* ── TIMELINE (schedule + travel anchor) ── */
   .timeline{position:relative;padding-left:2rem;margin-top:1.6rem;}
@@ -389,7 +438,7 @@
     <hr class="rule rv">
 
     <div class="qa rv"><div class="q" data-en="When is the RSVP deadline?" data-es="¿Cuál es la fecha límite para confirmar?">When is the RSVP deadline?</div>
-      <div class="a" data-en="Please RSVP by March 27, 2027 so we can plan thoughtfully for everyone joining us. If your plans change, please let us know as soon as you can." data-es="Por favor confirme antes del 27 de marzo de 2027 para que podamos planificar con cuidado para todos. Si sus planes cambian, avísenos lo antes posible.">Please RSVP by March 27, 2027 so we can plan thoughtfully for everyone joining us. If your plans change, please let us know as soon as you can.</div></div>
+      <div class="a" data-en="Please RSVP by March 27, 2027 so we can plan thoughtfully for everyone joining us. If your plans change, find your party in the RSVP again and update your answers anytime before then." data-es="Por favor confirme antes del 27 de marzo de 2027 para que podamos planificar con cuidado para todos. Si sus planes cambian, busque su grupo en la confirmación y actualice sus respuestas cuando quiera antes de esa fecha.">Please RSVP by March 27, 2027 so we can plan thoughtfully for everyone joining us. If your plans change, find your party in the RSVP again and update your answers anytime before then.</div></div>
 
     <div class="qa rv"><div class="q" data-en="May I bring a guest?" data-es="¿Puedo llevar un acompañante?">May I bring a guest?</div>
       <div class="a" data-en="Your invitation reflects the space we have reserved. If a guest is included, their name will appear alongside yours." data-es="Su invitación refleja el espacio que hemos reservado. Si un acompañante está incluido, su nombre aparecerá junto al suyo.">Your invitation reflects the space we have reserved. If a guest is included, their name will appear alongside yours.</div></div>
@@ -454,16 +503,25 @@
     <div class="rsvp-panel">
     <p class="kick rv" data-en="the final step of arrival" data-es="el último paso de la llegada">the final step of arrival</p>
     <p class="stitle-pair rv" style="margin-top:0.5rem;"><span class="s1" data-en="kindly" data-es="por favor">kindly</span> <span class="s2" data-en="respond" data-es="responde">respond</span></p>
-    <p class="deadline rv" data-en="kindly reply by 27 · 03 · 27" data-es="responda antes del 27 · 03 · 27">kindly reply by 27 · 03 · 27</p>
+    <p class="deadline rv" data-en="by march 27, 2027" data-es="antes del 27 de marzo de 2027">by march 27, 2027</p>
 
-    <div class="field rv">
-      <label class="flabel" for="phone" data-en="enter the phone number on your invitation" data-es="ingrese el teléfono de su invitación">enter the phone number on your invitation</label>
-      <input class="inp" id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(000) 000-0000">
-      <p class="lookup-state" id="lookupState"></p>
+    <div id="findStep">
+    <div class="field rv" id="findParty">
+      <label class="flabel" for="finder" data-en="find your party" data-es="encuentre su grupo">find your party</label>
+      <input class="inp" id="finder" type="text" autocomplete="off" autocapitalize="words" spellcheck="false"
+        enterkeyhint="search" placeholder="Name or phone number" aria-controls="nameList">
+      <ul class="ac-list" id="nameList" role="listbox"></ul>
+    </div>
+    <button type="button" class="btn-line rv" id="findBtn" data-en="find" data-es="buscar">find</button>
+    <p class="lookup-state" id="lookupState"></p>
     </div>
 
     <div id="party">
       <div class="party-name" id="partyName"></div>
+      <div id="priorNote" style="display:none;text-align:center;">
+        <p class="saved-kick" id="priorKick"></p>
+        <p class="saved-kick" id="priorWhen"></p>
+      </div>
       <div id="roster"></div>
 
       <div id="partyQuestions" style="display:none;">
@@ -493,6 +551,14 @@
       <button class="submit" id="submit" disabled data-en="send rsvp" data-es="enviar">send rsvp</button>
       <p class="status" id="status"></p>
     </div>
+
+    <div id="saved">
+      <div class="party-name" id="savedParty"></div>
+      <p class="saved-kick" id="savedKick"></p>
+      <ul class="saved-list" id="savedList"></ul>
+    </div>
+
+    <button type="button" class="relook" id="relook"></button>
     </div>
   </div>
 </section>
@@ -550,12 +616,16 @@
 
   /* ── Sticky pill after hero ── */
   var pill = document.getElementById('pill');
+  var pastHero = false, atRsvp = false;
+  function pillState(){ pill.classList.toggle('in', pastHero && !atRsvp); }
   new IntersectionObserver(function(entries){
-    pill.classList.toggle('in', !entries[0].isIntersecting);
+    pastHero = !entries[0].isIntersecting; pillState();
   }, {threshold:0.12}).observe(document.getElementById('home'));
+  new IntersectionObserver(function(entries){
+    atRsvp = entries[0].isIntersecting; pillState();
+  }, {threshold:0.05}).observe(document.getElementById('rsvp'));
 
   /* ── RSVP: phone-roster ── */
-  var phone = document.getElementById('phone');
   var lookupState = document.getElementById('lookupState');
   var partyBox = document.getElementById('party');
   var partyName = document.getElementById('partyName');
@@ -568,42 +638,256 @@
   var currentParty = null;   // {party, members:[{name}]}
   var people = [];           // [{name, attending, dietary}]
   var transport = '';
-  var lastLookup = '';
-  var lookupTimer = null;
 
   function digitsOf(v){ return (v || '').replace(/\D/g, ''); }
 
-  phone.addEventListener('input', function(){
-    var d = digitsOf(phone.value);
-    if (d.length >= 10){
-      clearTimeout(lookupTimer);
-      lookupTimer = setTimeout(function(){ lookup(d); }, 350);
-    }
-  });
-  phone.addEventListener('blur', function(){
-    var d = digitsOf(phone.value);
-    if (d.length >= 10) lookup(d);
-  });
+  /* ── one field: name or phone, searched only on Enter / find ── */
+  var finder = document.getElementById('finder');
+  var findBtn = document.getElementById('findBtn');
+  var nameList = document.getElementById('nameList');
+  var results = [], usedPhone = '', busy = false;
 
-  function lookup(d){
-    if (d === lastLookup) return;
-    lastLookup = d;
+  function fold(v){ return (v || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); }
+
+  function setLangBits(){
+    finder.placeholder = t('Name or phone number', 'Nombre o teléfono');
+    relook.textContent = currentParty
+      ? t('Not your party? Look up someone else', '¿No es su grupo? Busque a otra persona')
+      : '';
+    if (savedData) renderSaved();
+    renderPriorNote();
+  }
+  document.getElementById('lang').addEventListener('click', setLangBits);
+
+  function resetParty(){
+    currentParty = null; people = []; savedData = null;
     partyBox.classList.remove('show');
     status.textContent = '';
+    submitBtn.textContent = t('send rsvp','enviar');
+  }
+  function closeList(){ nameList.classList.remove('show'); nameList.innerHTML = ''; }
+
+  function nameNode(name, q){
+    var toks = fold(q).split(/\s+/).filter(Boolean);
+    var frag = document.createDocumentFragment();
+    name.split(/(\s+)/).forEach(function(w){
+      var fw = fold(w), n = 0;
+      toks.forEach(function(tk){ if (fw.indexOf(tk) === 0 && tk.length > n) n = tk.length; });
+      n = Math.min(n, w.length);
+      if (n){
+        var m = document.createElement('mark'); m.textContent = w.slice(0, n);
+        frag.appendChild(m); frag.appendChild(document.createTextNode(w.slice(n)));
+      } else frag.appendChild(document.createTextNode(w));
+    });
+    return frag;
+  }
+
+  /* several possible matches: let the guest pick */
+  function showChoices(q){
+    nameList.innerHTML = '';
+    results.forEach(function(nm){
+      var li = document.createElement('li'); li.setAttribute('role', 'option'); li.tabIndex = 0;
+      li.appendChild(nameNode(nm, q));
+      function pick(){ finder.value = nm; closeList(); loadByName(nm); }
+      li.addEventListener('click', pick);
+      li.addEventListener('keydown', function(e){ if (e.key === 'Enter') pick(); });
+      nameList.appendChild(li);
+    });
+    nameList.classList.add('show');
+    lookupState.textContent = t('Which one is you?', '¿Cuál es usted?');
+  }
+
+  function loadByName(nm){
+    usedPhone = '';
+    fetchParty(WEBHOOK + '?guest=' + encodeURIComponent(nm),
+      t("We couldn't load your party. Please try again, or use a phone number from your party.",
+        'No pudimos cargar su grupo. Intente de nuevo, o use un teléfono de su grupo.'));
+  }
+
+  /* ── RSVP steps: find → party → done, each with its own URL so the back button works ── */
+  var findStep = document.getElementById('findStep');
+  var savedBox = document.getElementById('saved');
+  var relook = document.getElementById('relook');
+  var rsvpPanel = document.querySelector('.rsvp-panel');
+  var savedData = null;   // {party, when, people:[{name, attending}], update}
+  var view = 'find';
+
+  function showStep(v, how){
+    view = v;
+    findStep.style.display = v === 'find' ? '' : 'none';
+    partyBox.classList.toggle('show', v === 'party');
+    savedBox.classList.toggle('show', v === 'done');
+    relook.classList.toggle('show', v !== 'find');
+    setLangBits();
+    if (how){
+      var url = v === 'find' ? '#rsvp' : '#rsvp-' + v;
+      try { history[how === 'push' ? 'pushState' : 'replaceState']({rsvp: v}, '', url); } catch(e){}
+    }
+    if (rsvpPanel.getBoundingClientRect().top < 0) rsvpPanel.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  window.addEventListener('popstate', function(e){
+    var v = (e.state && e.state.rsvp) || 'find';
+    if (v === 'party' && (!currentParty || savedData)) v = savedData ? 'done' : 'find';
+    if (v === 'done' && !savedData) v = 'find';
+    showStep(v);
+  });
+
+  if (/^#rsvp-/.test(location.hash)){
+    try { history.replaceState({rsvp:'find'}, '', '#rsvp'); } catch(e){}
+    setTimeout(function(){ document.getElementById('rsvp').scrollIntoView(); }, 50);
+  }
+
+  function fmtDay(iso){
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    return d.toLocaleDateString(lang === 'en' ? 'en-US' : 'es-DO', {month:'long', day:'numeric'}).toLowerCase();
+  }
+
+  function renderSaved(){
+    var d = savedData;
+    document.getElementById('savedKick').textContent = d.update
+      ? t('all set, thank you!', '¡listo, gracias!')
+      : t('got it, thank you!', '¡recibido, gracias!');
+    document.getElementById('savedParty').textContent = d.party || '';
+    var list = document.getElementById('savedList'); list.innerHTML = '';
+    d.people.forEach(function(p){
+      var li = document.createElement('li');
+      var nm = document.createElement('span'); nm.textContent = p.name;
+      var an = document.createElement('span'); an.className = 'ans';
+      an.textContent = p.attending === 'yes' ? t('coming', 'asistirá') : t('not coming', 'no asistirá');
+      li.appendChild(nm); li.appendChild(an); list.appendChild(li);
+    });
+  }
+
+  /* returning guest: their last reply, filled back into the form */
+  function renderPriorNote(){
+    var pr = currentParty && currentParty.prior;
+    document.getElementById('priorNote').style.display = pr ? '' : 'none';
+    if (!pr) return;
+    var day = fmtDay(pr.when);
+    document.getElementById('priorKick').textContent = t('welcome back!', '¡bienvenidos de nuevo!');
+    document.getElementById('priorWhen').textContent = day
+      ? t('here\u2019s your reply from ' + day, 'aquí está su respuesta del ' + day)
+      : t('here\u2019s your last reply', 'aquí está su última respuesta');
+    submitBtn.textContent = t('update rsvp', 'actualizar');
+  }
+
+  function clearPartyQs(){
+    transport = '';
+    transportToggle.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+    ['song','wishes','honeymoon'].forEach(function(id){ document.getElementById(id).value = ''; });
+  }
+
+  function applyPrior(pr){
+    var byName = {};
+    pr.people.forEach(function(p){ byName[fold(p.name)] = p; });
+    roster.querySelectorAll('.member').forEach(function(wrap, i){
+      var p = byName[fold(people[i].name)]; if (!p) return;
+      var btns = wrap.querySelectorAll('.yn button');
+      btns[p.attending === 'yes' ? 0 : 1].click();
+      if (p.attending === 'yes' && p.dietary){
+        var inp = wrap.querySelector('.diet input'); inp.value = p.dietary; people[i].dietary = p.dietary;
+      }
+    });
+    if (pr.transport){
+      var want = /^(yes|si|sí)/i.test(pr.transport) ? 'yes' : 'no';
+      var b = transportToggle.querySelector('button[data-val="' + want + '"]'); if (b) b.click();
+    }
+    document.getElementById('song').value = pr.song || '';
+    document.getElementById('wishes').value = pr.wishes || '';
+    document.getElementById('honeymoon').value = pr.honeymoon || '';
+  }
+
+  relook.addEventListener('click', function(){
+    resetParty(); savedData = null;
+    finder.value = ''; lookupState.textContent = '';
+    showStep('find', 'push');
+    finder.focus();
+  });
+
+  function find(){
+    var q = finder.value.trim();
+    if (!q || busy) return;
+    closeList(); resetParty();
+    var hasLetters = /[a-zA-ZÀ-ɏ]/.test(q);
+    var d = digitsOf(q);
+
+    if (!hasLetters){
+      if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1);
+      if (d.length !== 10){
+        lookupState.textContent = t('Please enter all 10 digits of the phone number.',
+                                    'Por favor ingrese los 10 dígitos del teléfono.');
+        return;
+      }
+      usedPhone = d;
+      fetchParty(WEBHOOK + '?phone=' + encodeURIComponent(d),
+        t("We couldn't find that number. Please double-check it, or try your name instead.",
+          'No encontramos ese número. Por favor verifíquelo, o intente con su nombre.'));
+      return;
+    }
+
+    if (fold(q).replace(/\s/g, '').length < 3){
+      lookupState.textContent = t('Please type a little more of your name.', 'Por favor escriba un poco más de su nombre.');
+      return;
+    }
+    busy = true;
     lookupState.textContent = t('Looking up your party…', 'Buscando su grupo…');
-    fetch(WEBHOOK + '?phone=' + encodeURIComponent(d))
+    fetch(WEBHOOK + '?q=' + encodeURIComponent(q))
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        busy = false;
+        results = (data && data.names) || [];
+        var exact = results.filter(function(nm){ return fold(nm) === fold(q); });
+        if (exact.length === 1 || results.length === 1 || (results.length && data.sameParty)){
+          loadByName(exact.length === 1 ? exact[0] : results[0]);
+        } else if (results.length){
+          showChoices(q);
+        } else {
+          lookupState.textContent = t(
+            "We couldn't find that name. Try your full name as it appears on your invitation, or a phone number from your party.",
+            'No encontramos ese nombre. Intente con su nombre completo como aparece en su invitación, o un teléfono de su grupo.');
+        }
+      })
+      .catch(function(){
+        busy = false;
+        lookupState.textContent = t('Something went wrong. Please try again, or reach out to us directly.',
+                                    'Algo salió mal. Intente de nuevo, o contáctenos directamente.');
+      });
+  }
+
+  finder.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); find(); finder.blur(); }
+  });
+  findBtn.addEventListener('click', find);
+  finder.addEventListener('input', function(){
+    if (currentParty || nameList.classList.contains('show')){ closeList(); resetParty(); }
+    lookupState.textContent = '';
+  });
+
+  function fetchParty(url, notFoundMsg){
+    resetParty();
+    lookupState.textContent = t('Looking up your party…', 'Buscando su grupo…');
+    fetch(url)
       .then(function(r){ return r.json(); })
       .then(function(data){
         if (data && data.found && data.members && data.members.length){
           currentParty = data;
-          renderRoster(data);
-          lookupState.textContent = '';
+          return fetch(WEBHOOK + '?saved=' + encodeURIComponent(data.party))
+            .then(function(r){ return r.json(); })
+            .catch(function(){ return null; })
+            .then(function(sv){
+              lookupState.textContent = '';
+              data.prior = (sv && sv.submitted && sv.people && sv.people.length) ? sv : null;
+              clearPartyQs();
+              renderRoster(data);
+              if (data.prior) applyPrior(data.prior);
+              showStep('party', 'push');
+            });
         } else {
           currentParty = null;
           partyBox.classList.remove('show');
-          lookupState.textContent = t(
-            "We couldn't find that number. Please double-check it, or reach out to us directly.",
-            'No encontramos ese número. Por favor verifíquelo, o contáctenos directamente.');
+          lookupState.textContent = notFoundMsg;
         }
       })
       .catch(function(){
@@ -672,7 +956,7 @@
     if (!allAnswered()) return;
     var payload = {
       party: currentParty ? currentParty.party : '',
-      phone: digitsOf(phone.value),
+      phone: usedPhone,
       people: people,
       transport: transport,
       song: (document.getElementById('song').value || '').trim(),
@@ -687,19 +971,19 @@
       headers:{'Content-Type':'application/json'},
       body: JSON.stringify(payload)
     }).then(function(){
-      status.style.color = '#E8DCC4';
-      status.textContent = anyAttending()
-        ? t('Thank you! Your RSVP has been received. We can\u2019t wait to celebrate with you.',
-            '\u00a1Gracias! Su confirmaci\u00f3n ha sido recibida. No vemos la hora de celebrar con ustedes.')
-        : t('Thank you for letting us know. You\u2019ll be missed.',
-            'Gracias por avisarnos. Los extra\u00f1aremos.');
+      savedData = {
+        party: payload.party, when: new Date().toISOString(), update: !!(currentParty && currentParty.prior),
+        people: people.map(function(p){ return {name: p.name, attending: p.attending}; })
+      };
+      status.textContent = '';
       submitBtn.textContent = t('sent','enviado');
+      showStep('done', 'replace');
     }).catch(function(){
       status.style.color = '#E8DCC4';
       status.textContent = t('Something went wrong. Please try again, or reach out to us directly.',
                              'Algo sali\u00f3 mal. Intente de nuevo, o cont\u00e1ctenos directamente.');
       submitBtn.disabled = false;
-      submitBtn.textContent = t('send rsvp','enviar');
+      submitBtn.textContent = currentParty && currentParty.prior ? t('update rsvp','actualizar') : t('send rsvp','enviar');
     });
   });
 
