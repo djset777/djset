@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
 <title>Danisa &amp; Julian — 07 · 07 · 27</title>
 <meta name="description" content="The wedding of Danisa and Julian. July 7, 2027. Dominican Republic.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1003,33 +1004,16 @@
       return;
     }
 
-    if (fold(q).replace(/\s/g, '').length < 3){
-      lookupState.textContent = t('Please type a little more of your name.', 'Por favor escriba un poco más de su nombre.');
+    /* Exact full name only (capitals, accents and dash styles ignored), so partial typing never reveals other guests. */
+    if (fold(q).split(' ').filter(String).length < 2){
+      lookupState.textContent = t('Please type your first and last name as they appear on your invitation.',
+                                  'Por favor escriba su nombre y apellido como aparecen en su invitación.');
       return;
     }
-    busy = true;
-    lookupState.textContent = t('Looking up your party…', 'Buscando su grupo…');
-    fetch(WEBHOOK + '?q=' + encodeURIComponent(q))
-      .then(function(r){ return r.json(); })
-      .then(function(data){
-        busy = false;
-        results = (data && data.names) || [];
-        var exact = results.filter(function(nm){ return fold(nm) === fold(q); });
-        if (exact.length === 1 || results.length === 1 || (results.length && data.sameParty)){
-          loadByName(exact.length === 1 ? exact[0] : results[0]);
-        } else if (results.length){
-          showChoices(q);
-        } else {
-          lookupState.textContent = t(
-            "We couldn't find that name. Try your full name as it appears on your invitation, or a phone number from your party.",
-            'No encontramos ese nombre. Intente con su nombre completo como aparece en su invitación, o un teléfono de su grupo.');
-        }
-      })
-      .catch(function(){
-        busy = false;
-        lookupState.textContent = t('Something went wrong. Please try again, or reach out to us directly.',
-                                    'Algo salió mal. Intente de nuevo, o contáctenos directamente.');
-      });
+    usedPhone = '';
+    fetchParty(WEBHOOK + '?guest=' + encodeURIComponent(q),
+      t("We couldn't find that name. Try your full name as it appears on your invitation, or a phone number from your party.",
+        'No encontramos ese nombre. Intente con su nombre completo como aparece en su invitación, o un teléfono de su grupo.'));
   }
 
   finder.addEventListener('keydown', function(e){
