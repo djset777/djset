@@ -384,12 +384,15 @@
 
   /* ── TIMELINE (schedule + travel anchor) ── */
   /* schedule: centered stack on every screen */
-  .sched-days{display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px;margin-top:2.2rem;}
+  .sched-days{position:relative;width:max-content;max-width:100%;margin:2.4rem auto 0;padding-left:30px;text-align:left;} /* gold rail, group centered (DJ, A) */
+  .sched-days::before{content:'';position:absolute;left:3.5px;top:-1.2em;bottom:-1.2em;width:2px;background:linear-gradient(to bottom,rgba(212,175,55,0) 0,var(--gold) 1.6em,var(--gold) calc(100% - 1.6em),rgba(212,175,55,0) 100%);}
+  .sd{position:relative;}
+  .sd + .sd{margin-top:34px;}
+  .sd::before{content:'';position:absolute;left:-30px;top:4.6px;width:9px;height:9px;border-radius:50%;background:var(--gold);} /* centered on the date line */
   .sd p{margin:0;line-height:1.25;}
   .sd-day{font-family:'Cormorant SC',serif;font-weight:600;font-size:11pt;letter-spacing:0.18em;color:var(--teal);}
   .sd-ev{font-family:'Cormorant SC',serif;font-weight:500;font-size:17pt;letter-spacing:0.08em;text-transform:lowercase;color:var(--teal);margin:0.45rem 0 0.3rem !important;white-space:nowrap;}
   .sd-t{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14pt;color:rgba(1,96,95,.5);}
-  .sd-dot{display:block;width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none;}
   .timeline{position:relative;padding-left:2rem;margin-top:1.6rem;}
   .timeline::before{content:'';position:absolute;left:3.5px;top:-1.4em;bottom:-1.4em;width:2px;
     background:linear-gradient(to bottom,rgba(212,175,55,0) 0,var(--gold) 1.7em,var(--gold) calc(100% - 1.7em),rgba(212,175,55,0) 100%);}
@@ -536,9 +539,7 @@ try{ if(!/[?&](es|en|lang=es|lang=en)\b/.test(location.search) && !localStorage.
     <hr class="rule rv">
     <div class="sched-days rv">
       <div class="sd"><p class="sd-day" data-en="july 6" data-es="6 de julio">july 6</p><p class="sd-ev" data-en="welcome night" data-es="noche de bienvenida">welcome night</p><p class="sd-t" data-en="7:00 pm" data-es="7:00 pm">7:00 pm</p></div>
-      <span class="sd-dot" aria-hidden="true"></span>
       <div class="sd"><p class="sd-day" data-en="july 7" data-es="7 de julio">july 7</p><p class="sd-ev" data-en="the wedding" data-es="la boda">the wedding</p><p class="sd-t" data-en="2:00 pm" data-es="2:00 pm">2:00 pm</p></div>
-      <span class="sd-dot" aria-hidden="true"></span>
       <div class="sd"><p class="sd-day" data-en="july 8" data-es="8 de julio">july 8</p><p class="sd-ev" data-en="casa valdez" data-es="casa valdez">casa valdez</p><p class="sd-t" data-en="12:00 pm" data-es="12:00 pm">12:00 pm</p></div>
     </div>
   </div>
