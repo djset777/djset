@@ -422,10 +422,9 @@
   /* ── COUNTDOWN ── */
   .cd{display:flex;justify-content:center;gap:26px;margin-top:18px;}
   .cd-unit{text-align:center;min-width:2.3em;}
-  .cd.cd-fit{justify-content:space-between;gap:0;position:relative;}
-  .cd.cd-fit .cd-unit{min-width:0;}
-  .cd.cd-fit .cd-unit:first-child{text-align:left;}
-  .cd.cd-fit .cd-unit:last-child{text-align:right;}
+  .cd.cd-fit{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;}
+  .cd.cd-fit .cd-unit{min-width:0;text-align:center;}
+  .cd-num{font-variant-numeric:tabular-nums lining-nums;}
   .cd-num{display:block;font-family:'Cormorant SC',serif;font-weight:400;font-size:clamp(1.2rem,4.6vw,1.5rem);color:rgba(1,96,95,.5);letter-spacing:0.03em;line-height:1;}
   .cd-lab{position:relative;top:-3.5px;font-family:'Cormorant SC',serif;font-weight:500;font-size:9.5pt;letter-spacing:0.1em;text-transform:lowercase;color:rgba(1,96,95,.5);}
 
@@ -1369,7 +1368,7 @@ try{ if(!/[?&](es|en|lang=es|lang=en)\b/.test(location.search) && !localStorage.
     }
     tick(); setInterval(tick,1000);
   })();
-  /* center the countdown under the date's digits, at 75% of their width */
+  /* center the countdown under the date's digits, at 85% of their width; four equal slots so it never shifts */
   (function(){
     var date=document.querySelector('.hero .date'), cd=document.querySelector('.hero .cd');
     if(!date||!cd||!document.createRange)return;
@@ -1379,7 +1378,7 @@ try{ if(!/[?&](es|en|lang=es|lang=en)\b/.test(location.search) && !localStorage.
       var r=document.createRange(); r.setStart(first,0); r.setEnd(first,1); var a=r.getBoundingClientRect();
       r.setStart(last,0); r.setEnd(last,1); var z=r.getBoundingClientRect();
       var ls=parseFloat(getComputedStyle(date).letterSpacing)||0;
-      var left=a.left, right=z.right-ls, full=right-left; if(full<=0)return; var w=full*0.75, mid=(left+right)/2;
+      var left=a.left, right=z.right-ls, full=right-left; if(full<=0)return; var w=full*0.85, mid=(left+right)/2;
       cd.classList.add('cd-fit'); cd.style.width=w+'px'; cd.style.left='0px';
       var c=cd.getBoundingClientRect(); cd.style.left=(mid-w/2-c.left)+'px';
     }
