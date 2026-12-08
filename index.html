@@ -88,6 +88,20 @@
     background:linear-gradient(to right,rgba(212,175,55,0),var(--gold) 20%,var(--gold) 80%,rgba(212,175,55,0));}
   .hero .rule{margin:77px auto;width:77px;}
   .stitle-pair + .rule{margin-top:37px;} /* title-to-line gap (DJ) */
+  /* title gold line: 37px from lowest letter AND 37px to what follows, per title and language (DJ, Dec 8) */
+  .stitle-pair + .rule + *{margin-top:0 !important;}
+  html[lang="en"] #schedule .stitle-pair + .rule{margin-top:28.4px;margin-bottom:48.2px;}
+  html[lang="en"] #details .stitle-pair + .rule{margin-top:28.4px;margin-bottom:24px;}
+  html[lang="en"] #journey .stitle-pair + .rule{margin-top:44.4px;margin-bottom:32px;}
+  html[lang="en"] #gifts .stitle-pair + .rule{margin-top:44.4px;margin-bottom:30px;}
+  html[lang="en"] #todoOv .stitle-pair + .rule{margin-top:28.4px;margin-bottom:32px;}
+  html[lang="en"] #stayOv .stitle-pair + .rule{margin-top:44.4px;margin-bottom:32px;}
+  html[lang="es"] #schedule .stitle-pair + .rule{margin-top:44.4px;margin-bottom:48.2px;}
+  html[lang="es"] #details .stitle-pair + .rule{margin-top:28.4px;margin-bottom:25px;}
+  html[lang="es"] #journey .stitle-pair + .rule{margin-top:44.4px;margin-bottom:32px;}
+  html[lang="es"] #gifts .stitle-pair + .rule{margin-top:44.4px;margin-bottom:31px;}
+  html[lang="es"] #todoOv .stitle-pair + .rule{margin-top:38.4px;margin-bottom:32px;}
+  html[lang="es"] #stayOv .stitle-pair + .rule{margin-top:43.4px;margin-bottom:32px;}
 
   /* ── HERO ── */
   .hero{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:100vh;min-height:100svh;
@@ -115,7 +129,7 @@
 
   /* ── TRAVEL ── */
   .note{font-style:normal;font-size:13pt;color:var(--teal);text-align:center;margin-bottom:2rem;}
-  #journey .wrap > .note{font-style:italic;color:rgba(1,96,95,.75);} /* journey intro: soft aside (DJ, B) */
+  #journey .wrap > .note, .stay-sheet .wrap > .note{font-style:italic;color:rgba(1,96,95,.75);} /* journey intro: soft aside (DJ, B) */
   .item{margin-top:1.8rem;}
   .item h3{font-family:'Cormorant SC',serif;font-weight:600;font-size:12.5pt;letter-spacing:0.1em;
     text-transform:lowercase;color:var(--teal);margin-bottom:0.25rem;}
