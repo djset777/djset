@@ -454,9 +454,9 @@
 
 <nav class="nav">
   <button class="lang" id="lang" data-en="Español" data-es="English">Español</button>
-  <a href="#schedule" data-go="schedule" data-en="celebration" data-es="celebración">celebration</a>
-  <a href="#qa" data-go="qa" data-en="details" data-es="detalles">details</a>
-  <a href="#travel" data-go="travel" data-en="journey" data-es="viaje">journey</a>
+  <a href="#celebration" data-go="celebration" data-en="celebration" data-es="celebración">celebration</a>
+  <a href="#details" data-go="details" data-en="details" data-es="detalles">details</a>
+  <a href="#journey" data-go="journey" data-en="journey" data-es="viaje">journey</a>
   <a href="#gifts" data-go="gifts" data-en="gifts" data-es="regalos">gifts</a>
   <a href="#rsvp" data-go="rsvp">rsvp</a>
 </nav>
@@ -484,7 +484,7 @@
 <div class="breaker rv"><img src="banana.png" alt="" aria-hidden="true"></div>
 
 <!-- ═══ SCHEDULE ═══ -->
-<section id="schedule" class="pad">
+<section id="celebration" class="pad">
   <div class="wrap">
     <p class="stitle-pair rv"><span class="s1" data-en="the" data-es="la">the</span> <span class="s2" data-en="celebration" data-es="celebración">celebration</span></p>
     <hr class="rule rv">
@@ -503,7 +503,7 @@
 <div class="breaker rv"><img src="fan-palm.png" alt="" aria-hidden="true"></div>
 
 <!-- ═══ Q&A ═══ -->
-<section id="qa" class="pad">
+<section id="details" class="pad">
   <div class="wrap">
     <p class="stitle-pair rv"><span class="s1" data-en="the" data-es="los">the</span> <span class="s2" data-en="details" data-es="detalles">details</span></p>
     <hr class="rule rv">
@@ -532,7 +532,7 @@
     <div class="qa"><div class="q" data-en="What will the weather be like?" data-es="¿Cómo estará el clima?">What will the weather be like?</div>
       <div class="a" data-en="Warm, lush, and alive: expect sunshine, heat, and humidity. Lightweight fabrics and breathable textures will keep you comfortable. Should it rain, a backup plan is ready for the ceremony, and the reception hall is fully covered." data-es="Cálido, verde y vibrante: esperen sol, calor y humedad. Telas ligeras y texturas transpirables los mantendrán cómodos. Si llueve, hay un plan alterno para la ceremonia, y el salón de la recepción está completamente techado.">Warm, lush, and alive: expect sunshine, heat, and humidity. Lightweight fabrics and breathable textures will keep you comfortable. Should it rain, a backup plan is ready for the ceremony, and the reception hall is fully covered.</div></div>
     <div class="qa"><div class="q" data-en="Will there be transportation?" data-es="¿Habrá transporte?">Will there be transportation?</div>
-      <div class="a" data-en="There's no wedding-day shuttle. A rental car or a private driver is the easiest way to get around: see &lt;a href=&quot;#travel&quot;&gt;getting around&lt;/a&gt; under the journey." data-es="No habrá transporte organizado el día de la boda. Un carro alquilado o un chofer privado es lo más fácil: vean &lt;a href=&quot;#travel&quot;&gt;cómo moverse&lt;/a&gt; en el viaje.">There's no wedding-day shuttle. A rental car or a private driver is the easiest way to get around: see <a href="#travel">getting around</a> under the journey.</div></div>
+      <div class="a" data-en="There's no wedding-day shuttle. A rental car or a private driver is the easiest way to get around: see &lt;a href=&quot;#journey&quot;&gt;getting around&lt;/a&gt; under the journey." data-es="No habrá transporte organizado el día de la boda. Un carro alquilado o un chofer privado es lo más fácil: vean &lt;a href=&quot;#journey&quot;&gt;cómo moverse&lt;/a&gt; en el viaje.">There's no wedding-day shuttle. A rental car or a private driver is the easiest way to get around: see <a href="#journey">getting around</a> under the journey.</div></div>
     <div class="qa"><div class="q" data-en="Where should I park?" data-es="¿Dónde debo estacionar?">Where should I park?</div>
       <div class="a" data-en="Parking is available on-site." data-es="Hay estacionamiento en el lugar.">Parking is available on-site.</div></div>
     <div class="qa"><div class="q" data-en="Can I take pictures during the wedding?" data-es="¿Puedo tomar fotos durante la boda?">Can I take pictures during the wedding?</div>
@@ -545,7 +545,7 @@
 <div class="breaker rv"><img src="heliconia.png" alt="" aria-hidden="true"></div>
 
 <!-- ═══ TRAVEL ═══ -->
-<section id="travel" class="pad">
+<section id="journey" class="pad">
   <div class="wrap">
     <p class="stitle-pair rv"><span class="s1" data-en="the" data-es="el">the</span> <span class="s2" data-en="journey" data-es="viaje">journey</span></p>
     <hr class="rule rv">
@@ -745,6 +745,9 @@
     });
   });
 
+  /* older links (#schedule, #qa, #travel) still land on the renamed sections */
+  (function(){ var old = {'#schedule':'celebration','#qa':'details','#travel':'journey'}[location.hash];
+    if (old) setTimeout(function(){ document.getElementById(old).scrollIntoView(); }, 50); })();
   /* ── Jump nav ── */
   document.querySelectorAll('[data-go]').forEach(function(a){
     a.addEventListener('click', function(e){
