@@ -337,6 +337,9 @@
   #savedKick{margin:-0.6rem 0 1.4rem;}
   #priorNote{margin-top:-0.6rem;}
   .rsvp-panel .relook{opacity:0.7;}
+  /* venue + map: shown only to parties with at least one yes */
+  .rsvp-panel .venue-reveal{margin:0 0 1.4rem;text-align:center;color:var(--wood);font-family:'Cormorant Garamond',serif;font-weight:400;font-size:13pt;line-height:1.5;}
+  .rsvp-panel .venue-reveal a{color:var(--wood);text-decoration:underline;text-underline-offset:3px;}
 
   /* ── TIMELINE (schedule + travel anchor) ── */
   .timeline{position:relative;padding-left:2rem;margin-top:1.6rem;}
@@ -498,7 +501,7 @@
     </details>
     <details class="qg"><summary><span data-en="on the day" data-es="el día de la boda">on the day</span><span class="pm" aria-hidden="true"></span></summary>
     <div class="qa"><div class="q" data-en="Where is the wedding being held?" data-es="¿Dónde será la boda?">Where is the wedding being held?</div>
-      <div class="a" data-en="In Jarabacoa, at a single venue for both the ceremony and the reception. The map link is under the venue in the journey." data-es="En Jarabacoa, en un solo lugar para la ceremonia y la recepción. El enlace al mapa está en el lugar, dentro del viaje.">In Jarabacoa, at a single venue for both the ceremony and the reception. The map link is under the venue in the journey.</div></div>
+      <div class="a" data-en="In Jarabacoa, at a single venue for both the ceremony and the reception. Directions appear in your RSVP once you reply yes." data-es="En Jarabacoa, en un solo lugar para la ceremonia y la recepción. Las direcciones aparecen en su RSVP cuando confirmen que asistirán.">In Jarabacoa, at a single venue for both the ceremony and the reception. Directions appear in your RSVP once you reply yes.</div></div>
     <div class="qa"><div class="q" data-en="Is the wedding indoors or outdoors?" data-es="¿La boda es en interior o al aire libre?">Is the wedding indoors or outdoors?</div>
       <div class="a" data-en="Our ceremony will take place outdoors, beneath the towering pines Jarabacoa is famous for. The celebration then moves into the venue's covered, open-air hall for the reception." data-es="Nuestra ceremonia será al aire libre, bajo los altos pinos por los que Jarabacoa es famosa. Luego la celebración pasa al salón techado y abierto del lugar para la recepción.">Our ceremony will take place outdoors, beneath the towering pines Jarabacoa is famous for. The celebration then moves into the venue's covered, open-air hall for the reception.</div></div>
     <div class="qa"><div class="q" data-en="What will the weather be like?" data-es="¿Cómo estará el clima?">What will the weather be like?</div>
@@ -527,8 +530,6 @@
         <p data-en="Bring a passport valid at least six months past July 7, 2027, and complete the free <a href=&quot;https://eticket.migracion.gob.do&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>E-Ticket</a> before you fly in and before you fly home." data-es="Traigan un pasaporte válido por al menos seis meses después del 7 de julio de 2027, y completen el <a href=&quot;https://eticket.migracion.gob.do&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>E-Ticket</a> gratuito antes de volar a la RD y antes de regresar.">Bring a passport valid at least six months past July 7, 2027, and complete the free <a href="https://eticket.migracion.gob.do" target="_blank" rel="noopener">E-Ticket</a> before you fly in and before you fly home.</p></div>
       <div><h3 data-en="getting in" data-es="cómo llegar">getting in</h3>
         <p data-en="Fly into Santiago (STI), the closest airport. Jarabacoa is about 25 miles away, or 45 minutes to an hour by car depending on traffic." data-es="Vuelen a Santiago (STI), el aeropuerto más cercano. Jarabacoa queda a unas 25 millas (40 km), o de 45 minutos a una hora en carro según el tráfico.">Fly into Santiago (STI), the closest airport. Jarabacoa is about 25 miles away, or 45 minutes to an hour by car depending on traffic.</p></div>
-      <div><h3 data-en="the venue" data-es="el lugar">the venue</h3>
-        <p data-en="Both the ceremony and the reception will be held at the same venue in Jarabacoa. <a href=&quot;https://maps.app.goo.gl/7ogzSEX7p6DBLrjp8&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Get directions on Google Maps</a>." data-es="La ceremonia y la recepción serán en el mismo lugar en Jarabacoa. <a href=&quot;https://maps.app.goo.gl/7ogzSEX7p6DBLrjp8&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Cómo llegar en Google Maps</a>.">Both the ceremony and the reception will be held at the same venue in Jarabacoa. <a href="https://maps.app.goo.gl/7ogzSEX7p6DBLrjp8" target="_blank" rel="noopener">Get directions on Google Maps</a>.</p></div>
       <div><h3 data-en="getting around" data-es="cómo moverse">getting around</h3>
         <p data-en="Rideshare apps like Uber appear in Jarabacoa, but pickups can be slow and availability is thin outside town, so plan ahead: a rental car or a private driver is the easiest way to get around. Reach out and we'll share our recommendation." data-es="Aplicaciones como Uber funcionan en Jarabacoa, pero pueden tardar y hay pocos carros fuera del pueblo, así que planifiquen con tiempo: un carro alquilado o un chofer privado es lo más fácil. Escríbannos y les compartimos nuestra recomendación.">Rideshare apps like Uber appear in Jarabacoa, but pickups can be slow and availability is thin outside town, so plan ahead: a rental car or a private driver is the easiest way to get around. Reach out and we'll share our recommendation.</p></div>
       <div><h3 data-en="currency" data-es="moneda">currency</h3>
@@ -583,6 +584,7 @@
       <div id="priorNote" style="display:none;text-align:center;">
         <p class="saved-kick" id="priorKick"></p>
         <p class="saved-kick" id="priorWhen"></p>
+        <div class="venue-reveal" id="priorVenue" style="display:none;"></div>
       </div>
       <div id="roster"></div>
 
@@ -626,6 +628,7 @@
       <div class="party-name" id="savedParty"></div>
       <p class="saved-kick" id="savedKick"></p>
       <ul class="saved-list" id="savedList"></ul>
+      <div class="venue-reveal" id="savedVenue" style="display:none;"></div>
     </div>
 
     <button type="button" class="relook" id="relook"></button>
@@ -949,12 +952,27 @@
       an.textContent = p.attending === 'yes' ? t('coming', 'asistirá') : t('not coming', 'no asistirá');
       li.appendChild(nm); li.appendChild(an); list.appendChild(li);
     });
+    fillVenue('savedVenue', d.people);
+  }
+
+  /* the venue and map link are revealed only once someone in the party says yes */
+  var VENUE_MAP = 'https://maps.app.goo.gl/7ogzSEX7p6DBLrjp8';
+  function fillVenue(id, ppl){
+    var el = document.getElementById(id);
+    var yes = (ppl || []).some(function(p){ return p.attending === 'yes'; });
+    el.style.display = yes ? '' : 'none';
+    if (!yes){ el.innerHTML = ''; return; }
+    el.innerHTML = t('Both the ceremony and the reception are at the same venue in Jarabacoa. ',
+                     'La ceremonia y la recepci\u00f3n ser\u00e1n en el mismo lugar en Jarabacoa. ')
+      + '<a href="' + VENUE_MAP + '" target="_blank" rel="noopener">'
+      + t('Get directions on Google Maps', 'C\u00f3mo llegar en Google Maps') + '</a>.';
   }
 
   /* returning guest: their last reply, filled back into the form */
   function renderPriorNote(){
     var pr = currentParty && currentParty.prior;
     document.getElementById('priorNote').style.display = pr ? '' : 'none';
+    fillVenue('priorVenue', pr ? pr.people : []);
     if (!pr) return;
     var day = fmtDay(pr.when);
     document.getElementById('priorKick').textContent = t('welcome back!', '¡bienvenidos de nuevo!');
