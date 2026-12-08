@@ -99,8 +99,10 @@
     letter-spacing:0.156em;color:var(--teal);line-height:1;}
   .date b{font-weight:600;}
   .date .dot{margin:0 0.285em;}
+  .place{font-family:'Cormorant SC',serif;font-weight:500;font-size:12pt;letter-spacing:0.16em;text-transform:lowercase;color:var(--teal);margin-top:18px;}
   .welcome{font-family:'Cormorant Garamond',serif;font-size:14.5pt;line-height:1.5;color:var(--teal);max-width:20em;margin:0 auto;}
   .intro{text-align:center;padding:4rem 1.6rem 3.375rem;}
+  .intro .open-stay{margin-top:1.8rem;}
   .scroll-cue{margin-top:auto;padding-top:2rem;}
   .scroll-cue svg{display:block;margin:0 auto;}
 
@@ -123,19 +125,19 @@
 
 
   /* ── WHERE TO STAY ── */
-  .stay-dates{display:grid;grid-template-columns:1fr 1fr;margin-top:1.8rem;border-top:1px solid rgba(1,96,95,.2);border-bottom:1px solid rgba(1,96,95,.2);}
-  .stay-dates div{padding:0.9rem 0.4rem;text-align:center;}
+  .stay-dates{display:grid;grid-template-columns:1fr 1fr;margin-top:1.3rem;border-top:1px solid rgba(1,96,95,.2);border-bottom:1px solid rgba(1,96,95,.2);}
+  .stay-dates div{padding:0.6rem 0.4rem;text-align:center;}
   .stay-dates div:first-child{border-right:1px solid rgba(1,96,95,.2);}
   .stay-dates .lab{font-family:'Cormorant SC',serif;font-weight:600;font-size:10pt;letter-spacing:0.12em;text-transform:lowercase;color:var(--teal-soft);}
   .stay-dates .val{font-size:13.5pt;margin-top:0.2rem;}
-  .seg{display:grid;grid-template-columns:1fr 1fr;margin-top:2rem;border:1px solid var(--teal);border-radius:999px;overflow:hidden;}
+  .seg{display:grid;grid-template-columns:1fr 1fr;margin-top:1.3rem;border:1px solid var(--teal);border-radius:999px;overflow:hidden;}
   .seg button,.chip{font-family:'Cormorant SC',serif;font-weight:600;text-transform:lowercase;cursor:pointer;color:var(--teal);background:transparent;}
   .seg button{min-height:44px;border:none;font-size:11.5pt;letter-spacing:0.14em;}
   .seg button.on,.chip.on{background:var(--teal);color:var(--wood);}
   .ctrl{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:0.8rem;}
   .ctrl:first-child{margin-top:1.3rem;}
   .ctrl .lab{width:2.7rem;font-family:'Cormorant SC',serif;font-weight:600;font-size:10pt;letter-spacing:0.12em;text-transform:lowercase;color:var(--teal-soft);}
-  .chip{min-height:44px;padding:0 0.8em;border-radius:999px;border:1px solid rgba(1,96,95,.4);font-size:10.5pt;letter-spacing:0.08em;display:inline-flex;align-items:center;gap:6px;}
+  .chip{min-height:40px;padding:0 0.8em;border-radius:999px;border:1px solid rgba(1,96,95,.4);font-size:10.5pt;letter-spacing:0.08em;display:inline-flex;align-items:center;gap:6px;}
   .chip.on{border-color:var(--teal);}
   .gl{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;vertical-align:-2px;}
   .stay-key{text-align:center;font-size:11.5pt;color:var(--teal-soft);margin-top:1.1rem;}
@@ -188,7 +190,7 @@
   .stay-ov{position:fixed;inset:0;z-index:150;background:rgba(1,38,31,.35);display:flex;align-items:stretch;justify-content:center;}
   .stay-sheet{position:relative;width:100%;max-width:640px;background:var(--ground);overflow-y:auto;overscroll-behavior:contain;padding:0 0 3rem;}
   @media(min-width:700px){.stay-ov{align-items:center;padding:4vh 0;}.stay-sheet{max-height:92vh;border-radius:10px;box-shadow:0 24px 60px rgba(1,38,31,.3);}}
-  .stay-close{position:sticky;top:0.6rem;margin:0.6rem 0.6rem 0.4rem auto;display:flex;width:44px;height:44px;align-items:center;justify-content:center;
+  .stay-close{position:sticky;top:0.6rem;margin:0.6rem 0.6rem -1.6rem auto;display:flex;width:44px;height:44px;align-items:center;justify-content:center;
     border:none;border-radius:50%;background:rgba(242,237,230,.92);cursor:pointer;z-index:2;}
   .stay-close svg{width:18px;height:18px;stroke:var(--teal);stroke-width:1.8;stroke-linecap:round;fill:none;}
   body.sheet-open{overflow:hidden;}
@@ -257,6 +259,13 @@
   .ac-list li.act,.ac-list li:hover{background:rgba(232,220,196,0.12);}
   .ac-list mark{background:none;color:var(--gold);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
   #findBtn{margin-top:-0.4rem;}
+  .rsvp-panel .find-hint{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12pt;color:var(--wood);opacity:0.75;margin-top:0.55rem;}
+  .rsvp-panel .need-hint{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12pt;color:var(--wood);opacity:0.75;text-align:center;margin-top:0.7rem;}
+  .rsvp-panel .after{text-align:center;margin-top:0.4rem;}
+  .rsvp-panel .after .change{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13pt;color:var(--wood);opacity:0.85;}
+  .rsvp-panel .after-btns{display:flex;gap:10px;margin-top:1.2rem;}
+  .rsvp-panel .after-btns button{flex:1;min-height:46px;border:1.2px solid var(--gold);border-radius:3px;background:transparent;cursor:pointer;
+    font-family:'Cormorant SC',serif;font-weight:600;font-size:10.5pt;letter-spacing:0.12em;text-transform:lowercase;color:var(--wood);}
   .rsvp-panel #findBtn{color:var(--wood);}
   #party{display:none;margin-top:2rem;}
   #saved{display:none;margin-top:2rem;text-align:center;}
@@ -341,6 +350,7 @@
   .rsvp-panel .venue-reveal{margin:0 0 1.4rem;text-align:center;color:var(--wood);font-family:'Cormorant Garamond',serif;font-weight:400;font-size:13pt;line-height:1.5;}
   .rsvp-panel .venue-map{margin-top:1rem;border:1px solid rgba(212,175,55,0.6);border-radius:4px;overflow:hidden;line-height:0;}
   .rsvp-panel .venue-map iframe{display:block;width:100%;height:260px;border:0;}
+  .rsvp-panel .decline a{color:var(--wood);text-decoration:underline;text-underline-offset:3px;}
   .rsvp-panel .venue-reveal a{color:var(--wood);text-decoration:underline;text-underline-offset:3px;}
 
   /* ── TIMELINE (schedule + travel anchor) ── */
@@ -417,6 +427,18 @@
   .rv{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease;}
   .rv.in{opacity:1;transform:translateY(0);}
   @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;}html{scroll-behavior:auto;}}
+  /* ── DESKTOP type scale ── */
+  @media(min-width:900px){
+    .nav{gap:2.2rem;}
+    .nav a{font-size:13pt;}
+    .nav .lang{position:static;transform:none;order:99;font-size:11pt;margin-left:0.6rem;}
+    .wrap{max-width:600px;}
+    .welcome{font-size:16.5pt;}
+    .note,.jlist p,.qa .a,.sched .tl-time,.todo,.lodge .meta{font-size:14.5pt;}
+    .qa .q{font-size:15pt;}
+    .jlist h3,.qg summary,.item h3{font-size:13.5pt;}
+  }
+
 </style>
 <link rel="icon" href="assets/img/favicon-v8.ico" sizes="any">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon-v8.png">
@@ -432,12 +454,11 @@
 
 <nav class="nav">
   <button class="lang" id="lang" data-en="Español" data-es="English">Español</button>
-  <a data-go="home" class="active" data-en="home" data-es="inicio">home</a>
-  <a data-go="schedule" data-en="schedule" data-es="agenda">schedule</a>
-  <a data-go="qa">q&amp;a</a>
-  <a data-go="travel" data-en="travel" data-es="viaje">travel</a>
-  <a data-go="gifts" data-en="gifts" data-es="regalos">gifts</a>
-  <a data-go="rsvp">rsvp</a>
+  <a href="#schedule" data-go="schedule" data-en="celebration" data-es="celebración">celebration</a>
+  <a href="#qa" data-go="qa" data-en="details" data-es="detalles">details</a>
+  <a href="#travel" data-go="travel" data-en="journey" data-es="viaje">journey</a>
+  <a href="#gifts" data-go="gifts" data-en="gifts" data-es="regalos">gifts</a>
+  <a href="#rsvp" data-go="rsvp">rsvp</a>
 </nav>
 
 <!-- ═══ HERO ═══ -->
@@ -445,6 +466,7 @@
   <h1 class="names rv"><span>Danisa</span><span class="amp">&amp;</span><span>Julian</span></h1>
   <hr class="rule rv">
   <p class="date rv" aria-label="07 · 07 · 27">0<b>7</b><span class="dot">·</span>0<b>7</b><span class="dot">·</span>2<b>7</b></p>
+  <p class="place rv" data-en="Jarabacoa · Dominican Republic" data-es="Jarabacoa · República Dominicana">Jarabacoa · Dominican Republic</p>
   <div class="cd rv">
     <div class="cd-unit"><span class="cd-num" id="cd-d">—</span><span class="cd-lab" data-en="days" data-es="días">days</span></div>
     <div class="cd-unit"><span class="cd-num" id="cd-h">—</span><span class="cd-lab" data-en="hrs" data-es="hrs">hrs</span></div>
@@ -456,6 +478,7 @@
 
 <div class="intro">
   <p class="welcome rv" data-en="We're getting married high in the mountains of the Dominican Republic, where life moves slowly and the roots run deep. Nothing would mean more than celebrating with you." data-es="Nos casamos en lo alto de las montañas de la República Dominicana, donde la vida va despacio y las raíces son profundas. Nada significaría más que celebrar con ustedes.">We're getting married high in the mountains of the Dominican Republic, where life moves slowly and the roots run deep. Nothing would mean more than celebrating with you.</p>
+  <button type="button" class="open-stay rv" data-stay><span data-en="where to stay" data-es="dónde hospedarse">where to stay</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 </div>
 
 <div class="breaker rv"><img src="banana.png" alt="" aria-hidden="true"></div>
@@ -508,8 +531,8 @@
       <div class="a" data-en="Our ceremony will take place outdoors, beneath the towering pines Jarabacoa is famous for. The celebration then moves into the venue's covered, open-air hall for the reception." data-es="Nuestra ceremonia será al aire libre, bajo los altos pinos por los que Jarabacoa es famosa. Luego la celebración pasa al salón techado y abierto del lugar para la recepción.">Our ceremony will take place outdoors, beneath the towering pines Jarabacoa is famous for. The celebration then moves into the venue's covered, open-air hall for the reception.</div></div>
     <div class="qa"><div class="q" data-en="What will the weather be like?" data-es="¿Cómo estará el clima?">What will the weather be like?</div>
       <div class="a" data-en="Warm, lush, and alive: expect sunshine, heat, and humidity. Lightweight fabrics and breathable textures will keep you comfortable. Should it rain, a backup plan is ready for the ceremony, and the reception hall is fully covered." data-es="Cálido, verde y vibrante: esperen sol, calor y humedad. Telas ligeras y texturas transpirables los mantendrán cómodos. Si llueve, hay un plan alterno para la ceremonia, y el salón de la recepción está completamente techado.">Warm, lush, and alive: expect sunshine, heat, and humidity. Lightweight fabrics and breathable textures will keep you comfortable. Should it rain, a backup plan is ready for the ceremony, and the reception hall is fully covered.</div></div>
-    <div class="qa"><div class="q" data-en="Is there transportation between reception and hotels?" data-es="¿Hay transporte entre la recepción y los hoteles?">Is there transportation between reception and hotels?</div>
-      <div class="a" data-en="There's no wedding-day shuttle. A rental car or a private driver is the easiest way to get around: see getting around under the journey." data-es="No habrá transporte organizado el día de la boda. Un carro alquilado o un chofer privado es lo más fácil: vean cómo moverse en el viaje.">There's no wedding-day shuttle. A rental car or a private driver is the easiest way to get around: see getting around under the journey.</div></div>
+    <div class="qa"><div class="q" data-en="Will there be transportation?" data-es="¿Habrá transporte?">Will there be transportation?</div>
+      <div class="a" data-en="There's no wedding-day shuttle. A rental car or a private driver is the easiest way to get around: see &lt;a href=&quot;#travel&quot;&gt;getting around&lt;/a&gt; under the journey." data-es="No habrá transporte organizado el día de la boda. Un carro alquilado o un chofer privado es lo más fácil: vean &lt;a href=&quot;#travel&quot;&gt;cómo moverse&lt;/a&gt; en el viaje.">There's no wedding-day shuttle. A rental car or a private driver is the easiest way to get around: see <a href="#travel">getting around</a> under the journey.</div></div>
     <div class="qa"><div class="q" data-en="Where should I park?" data-es="¿Dónde debo estacionar?">Where should I park?</div>
       <div class="a" data-en="Parking is available on-site." data-es="Hay estacionamiento en el lugar.">Parking is available on-site.</div></div>
     <div class="qa"><div class="q" data-en="Can I take pictures during the wedding?" data-es="¿Puedo tomar fotos durante la boda?">Can I take pictures during the wedding?</div>
@@ -533,14 +556,14 @@
       <div><h3 data-en="getting in" data-es="cómo llegar">getting in</h3>
         <p data-en="Fly into Santiago (STI), the closest airport. Jarabacoa is about 25 miles away, or 45 minutes to an hour by car depending on traffic." data-es="Vuelen a Santiago (STI), el aeropuerto más cercano. Jarabacoa queda a unas 25 millas (40 km), o de 45 minutos a una hora en carro según el tráfico.">Fly into Santiago (STI), the closest airport. Jarabacoa is about 25 miles away, or 45 minutes to an hour by car depending on traffic.</p></div>
       <div><h3 data-en="getting around" data-es="cómo moverse">getting around</h3>
-        <p data-en="Rideshare apps like Uber appear in Jarabacoa, but pickups can be slow and availability is thin outside town, so plan ahead: a rental car or a private driver is the easiest way to get around. Reach out and we'll share our recommendation." data-es="Aplicaciones como Uber funcionan en Jarabacoa, pero pueden tardar y hay pocos carros fuera del pueblo, así que planifiquen con tiempo: un carro alquilado o un chofer privado es lo más fácil. Escríbannos y les compartimos nuestra recomendación.">Rideshare apps like Uber appear in Jarabacoa, but pickups can be slow and availability is thin outside town, so plan ahead: a rental car or a private driver is the easiest way to get around. Reach out and we'll share our recommendation.</p></div>
+        <p data-en="Rideshare apps like Uber work in Jarabacoa, but pickups can be slow and availability is thin outside town, so plan ahead: a rental car or a private driver is the easiest way to get around. Reach out and we'll share our recommendation." data-es="Aplicaciones como Uber funcionan en Jarabacoa, pero pueden tardar y hay pocos carros fuera del pueblo, así que planifiquen con tiempo: un carro alquilado o un chofer privado es lo más fácil. Escríbannos y les compartimos nuestra recomendación.">Rideshare apps like Uber work in Jarabacoa, but pickups can be slow and availability is thin outside town, so plan ahead: a rental car or a private driver is the easiest way to get around. Reach out and we'll share our recommendation.</p></div>
       <div><h3 data-en="currency" data-es="moneda">currency</h3>
         <p data-en="Dominican pesos (DOP). US dollars are widely accepted, and ATMs are in the larger tourist areas of Jarabacoa." data-es="Pesos dominicanos (DOP). Los dólares se aceptan en muchos lugares, y hay cajeros automáticos en las zonas más turísticas de Jarabacoa.">Dominican pesos (DOP). US dollars are widely accepted, and ATMs are in the larger tourist areas of Jarabacoa.</p></div>
       <div><h3 data-en="things to do" data-es="qué hacer">things to do</h3>
         <ul class="todo"><li data-en="horseback to Salto Baiguate" data-es="cabalgata al Salto Baiguate">horseback to Salto Baiguate</li><li data-en="paragliding" data-es="parapente">paragliding</li><li data-en="coffee farm tours" data-es="tours de fincas de café">coffee farm tours</li><li data-en="white-water rafting" data-es="rafting en aguas bravas">white-water rafting</li><li data-en="ATVs" data-es="cuatrimotos">ATVs</li><li data-en="canyoning" data-es="barranquismo">canyoning</li><li data-en="river trekking" data-es="senderismo de río">river trekking</li></ul></div>
       <div><h3 data-en="where to stay" data-es="dónde hospedarse">where to stay</h3>
         <p data-en="Houses, cabins and hotels near the venue, with drive times and wedding-guest deals." data-es="Casas, cabañas y hoteles cerca de la boda, con tiempos en carro y ofertas para invitados.">Houses, cabins and hotels near the venue, with drive times and wedding-guest deals.</p>
-        <button type="button" class="open-stay" id="openStay"><span data-en="see places to stay" data-es="ver dónde hospedarse">see places to stay</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <button type="button" class="open-stay" id="openStay" data-stay><span data-en="see places to stay" data-es="ver dónde hospedarse">see places to stay</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
     </div>
   </div>
 </section>
@@ -567,7 +590,7 @@
 <section id="rsvp" class="pad">
   <div class="wrap">
     <div class="rsvp-panel">
-    <p class="stitle-pair rv"><span class="s1" data-en="kindly" data-es="por favor">kindly</span> <span class="s2" data-en="respond" data-es="responde">respond</span></p>
+    <p class="stitle-pair rv"><span class="s1" data-en="kindly" data-es="por favor">kindly</span> <span class="s2" data-en="respond" data-es="respondan">respond</span></p>
     <p class="deadline rv" data-en="by march 27, 2027" data-es="antes del 27 de marzo de 2027">by march 27, 2027</p>
 
     <div id="findStep">
@@ -576,6 +599,7 @@
       <input class="inp" id="finder" type="text" autocomplete="off" autocapitalize="words" spellcheck="false"
         enterkeyhint="search" placeholder="Name or phone number" aria-controls="nameList">
       <ul class="ac-list" id="nameList" role="listbox"></ul>
+      <p class="find-hint" data-en="Your full name as it appears on your invitation, or a phone number." data-es="Su nombre completo como aparece en su invitación, o un número de teléfono.">Your full name as it appears on your invitation, or a phone number.</p>
     </div>
     <button type="button" class="btn-line rv" id="findBtn" data-en="search" data-es="buscar">search</button>
     <p class="lookup-state" id="lookupState"></p>
@@ -592,10 +616,10 @@
 
       <div id="partyQuestions" style="display:none;">
         <div class="party-q field">
-          <label class="flabel" data-en="will your party need transportation on the wedding day?" data-es="¿su grupo necesitará transporte el día de la boda?">will your party need transportation on the wedding day?</label>
+          <label class="flabel" data-en="would you like help arranging a car or driver?" data-es="¿les gustaría ayuda para conseguir un carro o chofer?">would you like help arranging a car or driver?</label>
           <div class="toggle2" id="transportToggle">
             <button type="button" data-val="yes" data-en="yes, please" data-es="sí, por favor">yes, please</button>
-            <button type="button" data-val="no" data-en="no, thank you" data-es="no, gracias">no, thank you</button>
+            <button type="button" data-val="no" data-en="we're set" data-es="ya estamos listos">we're set</button>
           </div>
         </div>
         <div class="party-q field">
@@ -620,9 +644,10 @@
         </div>
       </div>
 
-      <p class="decline" id="declineMsg" style="display:none;" data-en="We're so sorry you can't join us. If you'd like to send a gift, you'll find the details on the Gifts page above." data-es="Lamentamos mucho que no puedan acompañarnos. Si desean enviar un regalo, encontrarán los detalles en la página de Regalos arriba.">We're so sorry you can't join us. If you'd like to send a gift, you'll find the details on the Gifts page above.</p>
+      <p class="decline" id="declineMsg" style="display:none;" data-en="We're so sorry you can't join us. If you'd like to send a gift, you'll find the details under &lt;a href=&quot;#gifts&quot;&gt;gifts&lt;/a&gt;." data-es="Lamentamos mucho que no puedan acompañarnos. Si desean enviar un regalo, encontrarán los detalles en &lt;a href=&quot;#gifts&quot;&gt;regalos&lt;/a&gt;.">We're so sorry you can't join us. If you'd like to send a gift, you'll find the details under <a href="#gifts">gifts</a>.</p>
 
       <button class="submit" id="submit" disabled data-en="send rsvp" data-es="enviar">send rsvp</button>
+      <p class="need-hint" id="needHint" data-en="Answer yes or no for each guest to send." data-es="Respondan sí o no por cada invitado para enviar.">Answer yes or no for each guest to send.</p>
       <p class="status" id="status"></p>
     </div>
 
@@ -631,6 +656,13 @@
       <p class="saved-kick" id="savedKick"></p>
       <ul class="saved-list" id="savedList"></ul>
       <div class="venue-reveal" id="savedVenue" style="display:none;"></div>
+      <div class="after">
+        <p class="change" data-en="You can change your answers until March 27." data-es="Pueden cambiar sus respuestas hasta el 27 de marzo.">You can change your answers until March 27.</p>
+        <div class="after-btns" id="afterBtns" style="display:none;">
+          <button type="button" id="addCal" data-en="add to calendar" data-es="agregar al calendario">add to calendar</button>
+          <button type="button" data-stay data-en="where to stay" data-es="dónde hospedarse">where to stay</button>
+        </div>
+      </div>
     </div>
 
     <button type="button" class="relook" id="relook"></button>
@@ -645,7 +677,7 @@
     <div class="wrap">
     <p class="stitle-pair"><span class="s1" data-en="where to" data-es="dónde">where to</span> <span class="s2" data-en="stay" data-es="hospedarse">stay</span></p>
     <hr class="rule">
-    <p class="note" style="margin-bottom:0;" data-en="Consider this list a starting point, not a complete directory. Wherever you land, we're just happy you're coming. Most of these are whole houses, so call your people: a week in the mountains under one roof is half the fun, and a few hosts reward the longer stay." data-es="Tomen esta lista como un punto de partida, no como un directorio completo. Donde sea que se queden, lo importante es que vengan. Casi todas son casas completas, así que reúnan a su gente: una semana en la montaña bajo un mismo techo es parte de la diversión, y algunos anfitriones premian las estadías largas.">Consider this list a starting point, not a complete directory. Wherever you land, we're just happy you're coming. Most of these are whole houses, so call your people: a week in the mountains under one roof is half the fun, and a few hosts reward the longer stay.</p>
+    <p class="note" style="margin-bottom:0;" data-en="Most of these are whole houses, so call your people: a week in the mountains under one roof is half the fun." data-es="Casi todas son casas completas, así que reúnan a su gente: una semana en la montaña bajo un mismo techo es parte de la diversión.">Most of these are whole houses, so call your people: a week in the mountains under one roof is half the fun.</p>
     <div class="stay-dates">
       <div><p class="lab" data-en="celebrations" data-es="celebraciones">celebrations</p><p class="val" data-en="July 6 to 8" data-es="6 al 8 de julio">July 6 to 8</p></div>
       <div><p class="lab" data-en="book by" data-es="reserven antes del">book by</p><p class="val" data-en="March 27, 2027" data-es="27 de marzo de 2027">March 27, 2027</p></div>
@@ -692,7 +724,6 @@
   <div class="fi">Danisa &amp; Julian</div>
 </footer>
 
-<button class="pill" id="pill" data-go="rsvp">rsvp</button>
 
 <script>
 (function(){
@@ -701,9 +732,11 @@
   var lang = 'en';
   function t(en, es){ return lang === 'en' ? en : es; }
 
-  /* ── Language toggle ── */
+  /* ── Language toggle (remembered; danisajulian.com/?es opens in Spanish) ── */
   document.getElementById('lang').addEventListener('click', function(){
     lang = lang === 'en' ? 'es' : 'en';
+    document.documentElement.lang = lang;
+    try { localStorage.setItem('dj-lang', lang); } catch(e){}
     this.textContent = this.getAttribute('data-' + lang);
     document.querySelectorAll('[data-en]').forEach(function(el){
       if (el.id === 'lang') return;
@@ -714,7 +747,8 @@
 
   /* ── Jump nav ── */
   document.querySelectorAll('[data-go]').forEach(function(a){
-    a.addEventListener('click', function(){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
       var target = document.getElementById(a.getAttribute('data-go'));
       if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
     });
@@ -737,16 +771,6 @@
   }, {rootMargin:'0px 0px -10% 0px'});
   document.querySelectorAll('.rv').forEach(function(el){ rvObs.observe(el); });
 
-  /* ── Sticky pill after hero ── */
-  var pill = document.getElementById('pill');
-  var pastHero = false, atRsvp = false;
-  function pillState(){ pill.classList.toggle('in', pastHero && !atRsvp); }
-  new IntersectionObserver(function(entries){
-    pastHero = !entries[0].isIntersecting; pillState();
-  }, {threshold:0.12}).observe(document.getElementById('home'));
-  new IntersectionObserver(function(entries){
-    atRsvp = entries[0].isIntersecting; pillState();
-  }, {threshold:0.05}).observe(document.getElementById('rsvp'));
 
 
   /* ── Where to stay: list + drive-time map ── */
@@ -847,6 +871,14 @@
   function setLangBits(){
     finder.placeholder = t('Name or phone number', 'Nombre o teléfono');
     document.getElementById('kidsNote').placeholder = t('How many kids, and their ages (optional)', 'Cuántos niños y sus edades (opcional)');
+    document.getElementById('song').placeholder = t('Artist — Title', 'Artista — Canción');
+    document.getElementById('honeymoon').placeholder = t('A city, a country, an adventure...', 'Una ciudad, un país, una aventura...');
+    document.getElementById('stay').setAttribute('aria-label', t('Where to stay', 'Dónde hospedarse'));
+    roster.querySelectorAll('.member').forEach(function(m){
+      var b = m.querySelectorAll('.yn button'); b[0].textContent = t('yes','sí'); b[1].textContent = t('no','no');
+      m.querySelector('.diet input').placeholder = t('Dietary restrictions (optional)','Restricciones alimentarias (opcional)');
+    });
+    refresh();
     relook.textContent = currentParty
       ? t('Not your party? Look up someone else', '¿No es su grupo? Busque a otra persona')
       : '';
@@ -955,7 +987,24 @@
       li.appendChild(nm); li.appendChild(an); list.appendChild(li);
     });
     fillVenue('savedVenue', d.people);
+    document.getElementById('afterBtns').style.display =
+      d.people.some(function(p){ return p.attending === 'yes'; }) ? '' : 'none';
   }
+  /* add to calendar: a one-event .ics, 2:00 pm in Jarabacoa (UTC-4) */
+  document.getElementById('addCal').addEventListener('click', function(){
+    var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//danisajulian//EN','BEGIN:VEVENT',
+      'UID:wedding-20270707@danisajulian.com','DTSTAMP:20261208T000000Z',
+      'DTSTART:20270707T180000Z','DTEND:20270708T040000Z',
+      'SUMMARY:' + t('Danisa & Julian\u2019s wedding', 'Boda de Danisa & Julian'),
+      'LOCATION:Escuela Nacional Forestal\\, Jarabacoa\\, Dominican Republic',
+      'URL:https://danisajulian.com/',
+      'DESCRIPTION:' + t('Ceremony at 2:00 pm under the pines. Directions: ', 'Ceremonia a las 2:00 pm bajo los pinos. C\u00f3mo llegar: ') + VENUE_MAP,
+      'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'}));
+    a.download = 'danisa-julian-wedding.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
 
   /* the venue and map link are revealed only once someone in the party says yes */
   var VENUE_MAP = 'https://maps.app.goo.gl/snMqcsqv4vuubCf18';
@@ -965,7 +1014,7 @@
     var yes = (ppl || []).some(function(p){ return p.attending === 'yes'; });
     el.style.display = yes ? '' : 'none';
     if (!yes){ el.innerHTML = ''; return; }
-    el.innerHTML = t('See you under the pines. ', 'Nos vemos bajo los pinos. ')
+    el.innerHTML = t('See you under the pines at the Escuela Nacional Forestal. ', 'Nos vemos bajo los pinos en la Escuela Nacional Forestal. ')
       + '<a href="' + VENUE_MAP + '" target="_blank" rel="noopener">'
       + t('Get directions', 'C\u00f3mo llegar') + '</a>';
     el.innerHTML += '<div class="venue-map"><iframe src="' + VENUE_EMBED + '" title="' + t('Map to the venue','Mapa del lugar') + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
@@ -1170,6 +1219,7 @@
     partyQuestions.style.display = attending ? 'block' : 'none';
     declineMsg.style.display = (allAnswered() && !attending) ? 'block' : 'none';
     submitBtn.disabled = !allAnswered();
+    document.getElementById('needHint').style.display = allAnswered() ? 'none' : '';
   }
 
   submitBtn.addEventListener('click', function(){
@@ -1227,9 +1277,10 @@
   /* ── Where to stay sheet ── */
   (function(){
     var ov = document.getElementById('stayOv'), btn = document.getElementById('openStay'), cls = document.getElementById('stayClose');
-    function open(){ ov.hidden = false; document.body.classList.add('sheet-open'); document.getElementById('stay').scrollTop = 0; cls.focus(); }
+    function open(e){ if (e && e.currentTarget) btn = e.currentTarget; ov.hidden = false; document.body.classList.add('sheet-open'); document.getElementById('stay').scrollTop = 0; cls.focus(); }
     function close(){ ov.hidden = true; document.body.classList.remove('sheet-open'); btn.focus(); }
-    btn.addEventListener('click', open);
+    document.querySelectorAll('[data-stay]').forEach(function(b){ b.addEventListener('click', open); });
+    window.openStay = open;
     cls.addEventListener('click', close);
     ov.addEventListener('click', function(e){ if (e.target === ov) close(); });
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !ov.hidden) close(); });
@@ -1250,6 +1301,14 @@
       if(e=document.getElementById('cd-s'))e.textContent=two(s);
     }
     tick(); setInterval(tick,1000);
+  })();
+  /* open in the guest's language: ?es / ?en in the link wins, then their last choice */
+  (function(){
+    var q = location.search, want = '';
+    if (/[?&](es|lang=es)\b/.test(q)) want = 'es';
+    else if (/[?&](en|lang=en)\b/.test(q)) want = 'en';
+    else { try { want = localStorage.getItem('dj-lang') || ''; } catch(e){} }
+    if (want === 'es' && lang !== 'es') document.getElementById('lang').click();
   })();
 
 })();
