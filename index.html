@@ -188,6 +188,15 @@
     color:var(--teal);background:transparent;border:1.2px solid var(--gold);border-radius:4px;cursor:pointer;}
   .open-stay svg{width:12px;height:12px;stroke:var(--teal);stroke-width:2.2;stroke-linecap:round;fill:none;}
   /* ── WHERE TO STAY sheet ── */
+  .welc{display:none;position:fixed;inset:0;z-index:300;background:#F2EDE6;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 24px;text-align:center;color:var(--teal);transition:opacity .4s ease;}
+  html.ask-lang .welc{display:flex;}
+  html.ask-lang body{overflow:hidden;}
+  .welc.out{opacity:0;}
+  .welc h2{font-family:'Cormorant SC',serif;font-weight:500;font-size:clamp(17pt,5.4vw,22pt);letter-spacing:0.07em;margin:0;line-height:1.2;white-space:nowrap;}
+  .welc hr{width:60px;border:0;border-top:1px solid var(--gold);margin:4px 0 8px;}
+  .welc-sub{font-family:'Cormorant Garamond',serif;font-size:14pt;line-height:1.45;margin:0 0 10px;}
+  .welc button{width:220px;padding:14px 0;font-family:'Cormorant SC',serif;font-weight:600;font-size:14pt;letter-spacing:0.1em;color:var(--teal);background:transparent;border:1px solid var(--gold);border-radius:2px;cursor:pointer;}
+  .welc button:active,.welc button:hover{background:var(--teal);color:#F2EDE6;outline:none;}
   .stay-ov{position:fixed;inset:0;z-index:150;background:rgba(1,38,31,.35);display:flex;align-items:stretch;justify-content:center;}
   .stay-sheet{position:relative;width:100%;max-width:640px;background:var(--ground);overflow-y:auto;overscroll-behavior:contain;padding:0 0 3rem;}
   @media(min-width:700px){.stay-ov{align-items:center;padding:4vh 0;}.stay-sheet{max-height:92vh;border-radius:10px;box-shadow:0 24px 60px rgba(1,38,31,.3);}}
@@ -468,8 +477,20 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://danisajulian.com/assets/img/og-preview-v1.png">
+<script>
+/* first visit with no ?es / ?en in the link and no saved choice: ask for a language once */
+try{ if(!/[?&](es|en|lang=es|lang=en)\b/.test(location.search) && !localStorage.getItem('dj-lang')) document.documentElement.className+=' ask-lang'; }catch(e){}
+</script>
 </head>
 <body>
+
+<div class="welc" id="welc" role="dialog" aria-modal="true" aria-labelledby="welcT">
+  <h2 id="welcT">Welcome · Bienvenidos</h2>
+  <hr>
+  <p class="welc-sub">Choose your language<br>Elige tu idioma</p>
+  <button type="button" data-pick="en">English</button>
+  <button type="button" data-pick="es">Español</button>
+</div>
 
 <nav class="nav">
   <button class="lang" id="lang" data-en="Español" data-es="English">Español</button>
@@ -1371,6 +1392,21 @@
     else if (/[?&](en|lang=en)\b/.test(q)) want = 'en';
     else { try { want = localStorage.getItem('dj-lang') || ''; } catch(e){} }
     if (want === 'es' && lang !== 'es') document.getElementById('lang').click();
+    if (want && /[?&](es|en|lang=es|lang=en)\b/.test(q)) { try { localStorage.setItem('dj-lang', want); } catch(e){} }
+  })();
+  /* first-visit language welcome: one tap, remembered, never shown again */
+  (function(){
+    var w = document.getElementById('welc'), root = document.documentElement;
+    if (!w || !/\bask-lang\b/.test(root.className)) return;
+    w.querySelectorAll('[data-pick]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var pick = b.getAttribute('data-pick');
+        if (pick === 'es' && lang !== 'es') document.getElementById('lang').click();
+        try { localStorage.setItem('dj-lang', pick); } catch(e){}
+        w.classList.add('out');
+        setTimeout(function(){ root.className = root.className.replace(/\s*\bask-lang\b/, ''); }, 400);
+      });
+    });
   })();
 
 })();
