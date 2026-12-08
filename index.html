@@ -633,9 +633,8 @@ try{ if(!/[?&](es|en|lang=es|lang=en)\b/.test(location.search) && !localStorage.
     <div class="field rv" id="findParty">
       <label class="flabel" for="finder" data-en="find your party" data-es="encuentre su grupo">find your party</label>
       <input class="inp" id="finder" type="text" autocomplete="off" autocapitalize="words" spellcheck="false"
-        enterkeyhint="search" placeholder="Name or phone number" aria-controls="nameList">
+        enterkeyhint="search" placeholder="Full name or phone number" aria-controls="nameList">
       <ul class="ac-list" id="nameList" role="listbox"></ul>
-      <p class="find-hint" data-en="Your full name as it appears on your invitation, or a phone number." data-es="Su nombre completo como aparece en su invitación, o un número de teléfono.">Your full name as it appears on your invitation, or a phone number.</p>
     </div>
     <button type="button" class="btn-line rv" id="findBtn" data-en="search" data-es="buscar">search</button>
     <p class="lookup-state" id="lookupState"></p>
@@ -931,7 +930,7 @@ try{ if(!/[?&](es|en|lang=es|lang=en)\b/.test(location.search) && !localStorage.
   function fold(v){ return (v || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); }
 
   function setLangBits(){
-    finder.placeholder = t('Name or phone number', 'Nombre o teléfono');
+    finder.placeholder = t('Full name or phone number', 'Nombre completo o teléfono');
     document.getElementById('kidsNote').placeholder = t('How many kids, and their ages (optional)', 'Cuántos niños y sus edades (opcional)');
     document.getElementById('song').placeholder = t('Artist — Title', 'Artista — Canción');
     document.getElementById('honeymoon').placeholder = t('A city, a country, an adventure...', 'Una ciudad, un país, una aventura...');
