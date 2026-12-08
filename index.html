@@ -409,7 +409,7 @@
   @media(prefers-reduced-motion:reduce){#intro{display:none;}}
 
   /* ── COUNTDOWN ── */
-  .cd{display:flex;justify-content:center;gap:26px;margin-top:10px;}
+  .cd{display:flex;justify-content:center;gap:26px;margin-top:18px;}
   .cd-unit{text-align:center;min-width:2.3em;}
   .cd.cd-fit{justify-content:space-between;gap:0;position:relative;}
   .cd.cd-fit .cd-unit{min-width:0;}
@@ -1347,7 +1347,7 @@
     }
     tick(); setInterval(tick,1000);
   })();
-  /* line the countdown's first and last numbers up with the date's first and last digits */
+  /* center the countdown under the date's digits, at 75% of their width */
   (function(){
     var date=document.querySelector('.hero .date'), cd=document.querySelector('.hero .cd');
     if(!date||!cd||!document.createRange)return;
@@ -1357,9 +1357,9 @@
       var r=document.createRange(); r.setStart(first,0); r.setEnd(first,1); var a=r.getBoundingClientRect();
       r.setStart(last,0); r.setEnd(last,1); var z=r.getBoundingClientRect();
       var ls=parseFloat(getComputedStyle(date).letterSpacing)||0;
-      var left=a.left, right=z.right-ls, w=right-left; if(w<=0)return;
+      var left=a.left, right=z.right-ls, full=right-left; if(full<=0)return; var w=full*0.75, mid=(left+right)/2;
       cd.classList.add('cd-fit'); cd.style.width=w+'px'; cd.style.left='0px';
-      var c=cd.getBoundingClientRect(); cd.style.left=(left-c.left)+'px';
+      var c=cd.getBoundingClientRect(); cd.style.left=(mid-w/2-c.left)+'px';
     }
     fit(); window.addEventListener('resize',fit);
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
