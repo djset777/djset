@@ -193,10 +193,11 @@
   html.ask-lang body{overflow:hidden;}
   .welc.out{opacity:0;}
   .welc hr{width:60px;border:0;border-top:1px solid var(--gold);margin:2px 0 4px;}
-  .welc-dot{color:var(--gold);}
-  .welc-row{display:flex;gap:14px;justify-content:center;}
+  .welc h2 span{display:block;}
+  .welc h2{line-height:1.4 !important;}
+  .welc-row{display:flex;flex-direction:column;gap:14px;align-items:center;}
   .welc h2{font-family:'Cormorant SC',serif;font-weight:500;font-size:clamp(16px,5.4vw,22pt);letter-spacing:0.07em;margin:0;line-height:1.2;white-space:nowrap;color:#E8DCC4;}
-  .welc button{width:min(146px,calc(50vw - 24px));padding:16px 0;font-family:'Cormorant SC',serif;font-weight:600;font-size:13pt;letter-spacing:0.1em;color:var(--teal);background:#E8DCC4;border:1px solid #E8DCC4;border-radius:2px;cursor:pointer;}
+  .welc button{width:220px;padding:16px 0;font-family:'Cormorant SC',serif;font-weight:600;font-size:13pt;letter-spacing:0.1em;color:var(--teal);background:#E8DCC4;border:1px solid #E8DCC4;border-radius:2px;cursor:pointer;}
   .welc button:active,.welc button:hover{background:var(--gold);border-color:var(--gold);color:var(--teal);outline:none;}
   .welc button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
   .stay-ov{position:fixed;inset:0;z-index:150;background:rgba(1,38,31,.35);display:flex;align-items:stretch;justify-content:center;}
@@ -486,7 +487,7 @@ try{ if(!/[?&](es|en|lang=es|lang=en)\b/.test(location.search) && !localStorage.
 <body>
 
 <div class="welc" id="welc" role="dialog" aria-modal="true" aria-labelledby="welcT">
-  <h2 id="welcT"><span lang="en">Welcome</span> <span class="welc-dot" aria-hidden="true">·</span> <span lang="es">Bienvenidos</span></h2>
+  <h2 id="welcT"><span lang="en">Welcome</span> <span lang="es">Bienvenidos</span></h2>
   <hr>
   <div class="welc-row"><button type="button" data-pick="en" lang="en">English</button><button type="button" data-pick="es" lang="es">Español</button></div>
 </div>
