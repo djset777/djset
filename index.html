@@ -196,8 +196,8 @@
   .welc h2 span{display:block;}
   .welc hr{width:60px;border:0;border-top:1px solid var(--gold);margin:48px 0;}
   .welc-row{display:flex;flex-direction:column;gap:20px;align-items:center;}
-  .welc button{width:190px;padding:16px 0;font-family:'Cormorant SC',serif;font-weight:600;font-size:12pt;letter-spacing:0.2em;color:var(--teal);background:#E8DCC4;border:0;border-radius:2px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s ease;}
-  .welc button:active{opacity:.8;}
+  .welc button{width:190px;padding:16px 0;font-family:'Cormorant SC',serif;font-weight:600;font-size:12pt;letter-spacing:0.2em;color:var(--teal);background:#E8DCC4;border:0;border-radius:2px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .15s ease;}
+  .welc button:active,.welc button.picked{color:var(--gold);}
   .welc button:focus{outline:none;}
   .welc button:focus-visible{outline:1px solid #E8DCC4;outline-offset:4px;}
   .stay-ov{position:fixed;inset:0;z-index:150;background:rgba(1,38,31,.35);display:flex;align-items:stretch;justify-content:center;}
@@ -1402,6 +1402,7 @@ try{ if(!/[?&](es|en|lang=es|lang=en)\b/.test(location.search) && !localStorage.
     w.querySelectorAll('[data-pick]').forEach(function(b){
       b.addEventListener('click', function(){
         var pick = b.getAttribute('data-pick');
+        b.classList.add('picked');
         if (pick === 'es' && lang !== 'es') document.getElementById('lang').click();
         try { localStorage.setItem('dj-lang', pick); } catch(e){}
         w.classList.add('out');
