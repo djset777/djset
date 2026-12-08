@@ -373,6 +373,7 @@
   #priorNote{margin-top:-0.6rem;}
   .rsvp-panel .relook{opacity:0.7;}
   /* venue + map: shown only to parties with at least one yes */
+  .rsvp-panel .saved-thanks{margin:1.6rem auto 1.2rem;max-width:18em;text-align:center;color:var(--wood);font-family:'Cormorant Garamond',serif;font-size:14pt;line-height:1.5;}
   .rsvp-panel .venue-reveal{margin:0 0 1.4rem;text-align:center;color:var(--wood);font-family:'Cormorant Garamond',serif;font-weight:400;font-size:13pt;line-height:1.5;}
   .rsvp-panel .venue-map{margin-top:1rem;border:1px solid rgba(212,175,55,0.6);border-radius:4px;overflow:hidden;line-height:0;}
   .rsvp-panel .venue-map iframe{display:block;width:100%;height:260px;border:0;}
@@ -681,6 +682,7 @@ try{ if(!/[?&](es|en|lang=es|lang=en)\b/.test(location.search) && !localStorage.
       <div class="party-name" id="savedParty"></div>
       <p class="saved-kick" id="savedKick"></p>
       <ul class="saved-list" id="savedList"></ul>
+      <p class="saved-thanks" id="savedThanks" style="display:none;" data-en="Thank you for making the trip. It means the world to us." data-es="Gracias por hacer el viaje. Significa muchísimo para nosotros.">Thank you for making the trip. It means the world to us.</p>
       <div class="venue-reveal" id="savedVenue" style="display:none;"></div>
       <div class="after">
         <p class="change" data-en="You can change your answers until March 27." data-es="Pueden cambiar sus respuestas hasta el 27 de marzo.">You can change your answers until March 27.</p>
@@ -1038,8 +1040,9 @@ try{ if(!/[?&](es|en|lang=es|lang=en)\b/.test(location.search) && !localStorage.
       li.appendChild(nm); li.appendChild(an); list.appendChild(li);
     });
     fillVenue('savedVenue', d.people);
-    document.getElementById('afterBtns').style.display =
-      d.people.some(function(p){ return p.attending === 'yes'; }) ? '' : 'none';
+    var anyYes = d.people.some(function(p){ return p.attending === 'yes'; });
+    document.getElementById('afterBtns').style.display = anyYes ? '' : 'none';
+    document.getElementById('savedThanks').style.display = anyYes ? '' : 'none';
   }
   /* add to calendar: a one-event .ics, 2:00 pm in Jarabacoa (UTC-4) */
   document.getElementById('addCal').addEventListener('click', function(){
