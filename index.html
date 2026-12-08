@@ -226,12 +226,14 @@
   .qg summary::-webkit-details-marker{display:none;}
   .qg .pm::after{content:'+';font-family:'Cormorant Garamond',serif;font-size:18pt;line-height:1;color:var(--gold);}
   .qg[open] .pm::after{content:'\2212';}
-  .qg .qa:first-of-type{margin-top:0.2rem;}
-  .qg[open]{padding-bottom:1.4rem;}
-  .qg{padding-bottom:1.6rem;}
-  .qg + .qg{margin-top:1.2rem;}
+  .qg .qa:first-of-type{margin-top:20px;}
+  .qg + .qg{margin-top:64px;}
+  #details .wrap > .rv, #journey .wrap > .note{margin-bottom:0;}
+  #details .wrap > .rule + .rv{margin-top:40px;}
+  #journey .wrap > .note + .rv{margin-top:40px;}
+  .qa .open-stay{margin-top:18px;}
   .qg-h{font-family:'Cormorant SC',serif;font-weight:600;font-size:17pt;letter-spacing:0.1em;text-transform:lowercase;color:var(--teal);
-    padding-bottom:0.5rem;border-bottom:1px solid rgba(212,175,55,0.6);}
+    padding-bottom:10px;border-bottom:1px solid rgba(212,175,55,0.6);}
   /* ── GIFTS (one fund) ── */
   .give-btns{display:flex;gap:10px;margin-top:1.4rem;}
   .gbtn{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;border:1.2px solid var(--gold);border-radius:4px;background:transparent;
@@ -239,8 +241,8 @@
   .give-soon{text-align:center;font-style:italic;font-size:12pt;color:var(--teal-soft);margin-top:1.2rem;}
 
   /* ── Q&A ── */
-  .qa{margin-top:1.8rem;}
-  .qa .q{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:13.5pt;color:var(--teal);margin-bottom:0.2rem;}
+  .qa{margin-top:32px;}
+  .qa .q{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:13.5pt;color:var(--teal);margin-bottom:8px;}
   .qa .a{font-size:13pt;color:var(--teal);}
   .qa .a a{color:var(--teal);text-decoration:underline;text-underline-offset:2px;}
 
@@ -591,21 +593,25 @@ try{ if(!/[?&](es|en|lang=es|lang=en)\b/.test(location.search) && !localStorage.
     <p class="stitle-pair rv"><span class="s1" data-en="the" data-es="el">the</span> <span class="s2" data-en="journey" data-es="viaje">journey</span></p>
     <hr class="rule rv">
     <p class="note rv" data-en="This part of the island is green and quietly rooted, and it may feel a little different from the beach resorts many visitors know. If you have questions about getting here, we're always happy to help." data-es="Esta parte de la isla es verde y tranquila, y puede sentirse un poco diferente de los resorts de playa que muchos visitantes conocen. Si tienen preguntas sobre cómo llegar, con gusto les ayudamos.">This part of the island is green and quietly rooted, and it may feel a little different from the beach resorts many visitors know. If you have questions about getting here, we're always happy to help.</p>
-    <div class="jlist rv">
-      <div><h3 data-en="entry &amp; passport" data-es="entrada y pasaporte">entry &amp; passport</h3>
-        <p data-en="Bring a passport valid at least six months past July 7, 2027, and complete the free <a href=&quot;https://eticket.migracion.gob.do&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>E-Ticket</a> before you fly in and before you fly home." data-es="Traigan un pasaporte válido por al menos seis meses después del 7 de julio de 2027, y completen el <a href=&quot;https://eticket.migracion.gob.do&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>E-Ticket</a> gratuito antes de volar a la RD y antes de regresar.">Bring a passport valid at least six months past July 7, 2027, and complete the free <a href="https://eticket.migracion.gob.do" target="_blank" rel="noopener">E-Ticket</a> before you fly in and before you fly home.</p></div>
-      <div><h3 data-en="getting in" data-es="cómo llegar">getting in</h3>
-        <p data-en="Fly into Santiago (STI), the closest airport. Jarabacoa is about 25 miles away, or 45 minutes to an hour by car depending on traffic." data-es="Vuelen a Santiago (STI), el aeropuerto más cercano. Jarabacoa queda a unas 25 millas (40 km), o de 45 minutos a una hora en carro según el tráfico.">Fly into Santiago (STI), the closest airport. Jarabacoa is about 25 miles away, or 45 minutes to an hour by car depending on traffic.</p></div>
-      <div><h3 data-en="getting around" data-es="cómo moverse">getting around</h3>
-        <p data-en="Rideshare apps like Uber work in Jarabacoa, but pickups can be slow and availability is thin outside town, so plan ahead: a rental car or a private driver is the easiest way to get around. There's no wedding-day shuttle, and parking is available at the venue. Reach out and we'll share our recommendation." data-es="Aplicaciones como Uber funcionan en Jarabacoa, pero pueden tardar y hay pocos carros fuera del pueblo, así que planifiquen con tiempo: un carro alquilado o un chofer privado es lo más fácil. No habrá transporte organizado el día de la boda, y hay estacionamiento en el lugar. Escríbannos y les compartimos nuestra recomendación.">Rideshare apps like Uber work in Jarabacoa, but pickups can be slow and availability is thin outside town, so plan ahead: a rental car or a private driver is the easiest way to get around. There's no wedding-day shuttle, and parking is available at the venue. Reach out and we'll share our recommendation.</p></div>
-      <div><h3 data-en="currency" data-es="moneda">currency</h3>
-        <p data-en="Dominican pesos (DOP). US dollars are widely accepted, and ATMs are in the larger tourist areas of Jarabacoa." data-es="Pesos dominicanos (DOP). Los dólares se aceptan en muchos lugares, y hay cajeros automáticos en las zonas más turísticas de Jarabacoa.">Dominican pesos (DOP). US dollars are widely accepted, and ATMs are in the larger tourist areas of Jarabacoa.</p></div>
-      <div><h3 data-en="things to do" data-es="qué hacer">things to do</h3>
-        <p data-en="Waterfalls, rivers, coffee and open sky: our favorite ways to spend a free day in the mountains." data-es="Cascadas, ríos, café y cielo abierto: nuestras formas favoritas de pasar un día libre en la montaña.">Waterfalls, rivers, coffee and open sky: our favorite ways to spend a free day in the mountains.</p>
+    <div class="rv">
+    <div class="qg"><h3 class="qg-h"><span data-en="getting here" data-es="para llegar">getting here</span></h3>
+    <div class="qa"><div class="q" data-en="Entry &amp; passport" data-es="Entrada y pasaporte">Entry &amp; passport</div>
+      <div class="a" data-en="Bring a passport valid at least six months past July 7, 2027, and complete the free <a href=&quot;https://eticket.migracion.gob.do&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>E-Ticket</a> before you fly in and before you fly home." data-es="Traigan un pasaporte válido por al menos seis meses después del 7 de julio de 2027, y completen el <a href=&quot;https://eticket.migracion.gob.do&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>E-Ticket</a> gratuito antes de volar a la RD y antes de regresar.">Bring a passport valid at least six months past July 7, 2027, and complete the free <a href="https://eticket.migracion.gob.do" target="_blank" rel="noopener">E-Ticket</a> before you fly in and before you fly home.</div></div>
+    <div class="qa"><div class="q" data-en="Getting in" data-es="Cómo llegar">Getting in</div>
+      <div class="a" data-en="Fly into Santiago (STI), the closest airport. Jarabacoa is about 25 miles away, or 45 minutes to an hour by car depending on traffic." data-es="Vuelen a Santiago (STI), el aeropuerto más cercano. Jarabacoa queda a unas 25 millas (40 km), o de 45 minutos a una hora en carro según el tráfico.">Fly into Santiago (STI), the closest airport. Jarabacoa is about 25 miles away, or 45 minutes to an hour by car depending on traffic.</div></div>
+    <div class="qa"><div class="q" data-en="Getting around" data-es="Cómo moverse">Getting around</div>
+      <div class="a" data-en="Rideshare apps like Uber work in Jarabacoa, but pickups can be slow and availability is thin outside town, so plan ahead: a rental car or a private driver is the easiest way to get around. There's no wedding-day shuttle, and parking is available at the venue. Reach out and we'll share our recommendation." data-es="Aplicaciones como Uber funcionan en Jarabacoa, pero pueden tardar y hay pocos carros fuera del pueblo, así que planifiquen con tiempo: un carro alquilado o un chofer privado es lo más fácil. No habrá transporte organizado el día de la boda, y hay estacionamiento en el lugar. Escríbannos y les compartimos nuestra recomendación.">Rideshare apps like Uber work in Jarabacoa, but pickups can be slow and availability is thin outside town, so plan ahead: a rental car or a private driver is the easiest way to get around. There's no wedding-day shuttle, and parking is available at the venue. Reach out and we'll share our recommendation.</div></div>
+    <div class="qa"><div class="q" data-en="Currency" data-es="Moneda">Currency</div>
+      <div class="a" data-en="Dominican pesos (DOP). US dollars are widely accepted, and ATMs are in the larger tourist areas of Jarabacoa." data-es="Pesos dominicanos (DOP). Los dólares se aceptan en muchos lugares, y hay cajeros automáticos en las zonas más turísticas de Jarabacoa.">Dominican pesos (DOP). US dollars are widely accepted, and ATMs are in the larger tourist areas of Jarabacoa.</div></div>
+    </div>
+    <div class="qg"><h3 class="qg-h"><span data-en="while you&#39;re here" data-es="durante su estadía">while you&#39;re here</span></h3>
+    <div class="qa"><div class="q" data-en="Things to do" data-es="Qué hacer">Things to do</div>
+      <div class="a" data-en="Waterfalls, rivers, coffee and open sky: our favorite ways to spend a free day in the mountains." data-es="Cascadas, ríos, café y cielo abierto: nuestras formas favoritas de pasar un día libre en la montaña.">Waterfalls, rivers, coffee and open sky: our favorite ways to spend a free day in the mountains.</div>
         <button type="button" class="open-stay" data-sheet="todoOv"><span data-en="see things to do" data-es="ver qué hacer">see things to do</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
-      <div><h3 data-en="where to stay" data-es="dónde hospedarse">where to stay</h3>
-        <p data-en="Houses, cabins and hotels near the venue, with drive times and wedding-guest deals." data-es="Casas, cabañas y hoteles cerca de la boda, con tiempos en carro y ofertas para invitados.">Houses, cabins and hotels near the venue, with drive times and wedding-guest deals.</p>
+    <div class="qa"><div class="q" data-en="Where to stay" data-es="Dónde hospedarse">Where to stay</div>
+      <div class="a" data-en="Houses, cabins and hotels near the venue, with drive times and wedding-guest deals." data-es="Casas, cabañas y hoteles cerca de la boda, con tiempos en carro y ofertas para invitados.">Houses, cabins and hotels near the venue, with drive times and wedding-guest deals.</div>
         <button type="button" class="open-stay" id="openStay" data-stay><span data-en="see places to stay" data-es="ver dónde hospedarse">see places to stay</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    </div>
     </div>
   </div>
 </section>
