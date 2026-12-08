@@ -173,14 +173,16 @@
   .sched .item::before{top:0.55rem;}
   .sched .item.open::before{background:transparent;border:1.5px solid var(--gold);box-sizing:border-box;}
   .day{font-family:'Cormorant SC',serif;font-weight:500;font-size:16.5pt;letter-spacing:0.08em;line-height:1.1;color:var(--teal);margin-bottom:0.45rem;}
-  .beats{display:flex;flex-direction:column;gap:0.9rem;}
+  .tl-row{display:flex;align-items:baseline;gap:1rem;}
+  .tl-t{font-family:'Cormorant Garamond',serif;font-size:13pt;color:var(--teal);min-width:4.6em;}
+  .tl-e{font-family:'Cormorant SC',serif;font-weight:600;font-size:12.5pt;letter-spacing:0.1em;text-transform:lowercase;color:var(--teal);}
   .sched .tl-time{color:var(--teal);font-size:13pt;}
   /* ── JOURNEY list ── */
   .jlist{display:flex;flex-direction:column;gap:1.6rem;margin-top:0.4rem;}
   .jlist h3{font-family:'Cormorant SC',serif;font-weight:600;font-size:12.5pt;letter-spacing:0.1em;text-transform:lowercase;color:var(--teal);margin-bottom:0.25rem;}
   .jlist p{font-size:13pt;color:var(--teal);}
   .jlist a{color:var(--teal);text-decoration:underline;text-underline-offset:2px;}
-  .todo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem;row-gap:0.25rem;list-style:none;font-size:13pt;line-height:1.4;margin-top:0.3rem;}
+  .todo{display:grid;grid-template-columns:1fr;column-gap:1rem;row-gap:0.25rem;list-style:none;font-size:13pt;line-height:1.4;margin-top:0.3rem;}
   .open-stay{margin-top:0.8rem;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 1.3rem;
     font-family:'Cormorant SC',serif;font-weight:600;font-size:10.5pt;letter-spacing:0.12em;text-transform:lowercase;
     color:var(--teal);background:transparent;border:1.2px solid var(--gold);border-radius:4px;cursor:pointer;}
@@ -193,6 +195,14 @@
     border:none;border-radius:50%;background:rgba(242,237,230,.92);cursor:pointer;z-index:2;}
   .stay-close svg{width:18px;height:18px;stroke:var(--teal);stroke-width:1.8;stroke-linecap:round;fill:none;}
   body.sheet-open{overflow:hidden;}
+  .tlist{margin-top:1.4rem;}
+  .tcard{display:flex;gap:16px;align-items:flex-start;padding:1.2rem 0;border-top:1px solid rgba(1,96,95,.18);}
+  .ti{flex:none;width:40px;height:40px;padding:8px;border:1.2px solid var(--gold);border-radius:50%;fill:none;stroke:var(--teal);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;box-sizing:border-box;}
+  .tbody{flex:1;min-width:0;}
+  .tname{display:inline-block;font-family:'Cormorant SC',serif;font-weight:600;font-size:15pt;letter-spacing:0.04em;line-height:1.2;color:var(--teal);}
+  a.tname{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;}
+  .tdesc{font-size:13pt;margin-top:0.3rem;color:var(--teal);}
+  .tmeta{font-family:'Cormorant SC',serif;font-weight:600;font-size:10pt;letter-spacing:0.12em;text-transform:lowercase;color:var(--teal-soft);margin-top:0.35rem;}
   /* ── Q&A groups ── */
   .qg summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:56px;cursor:pointer;
     font-family:'Cormorant SC',serif;font-weight:600;font-size:12.5pt;letter-spacing:0.1em;text-transform:lowercase;color:var(--teal);}
@@ -201,6 +211,10 @@
   .qg[open] .pm::after{content:'\2212';}
   .qg .qa:first-of-type{margin-top:0.2rem;}
   .qg[open]{padding-bottom:1.4rem;}
+  .qg{padding-bottom:1.6rem;}
+  .qg + .qg{margin-top:1.2rem;}
+  .qg-h{font-family:'Cormorant SC',serif;font-weight:600;font-size:12.5pt;letter-spacing:0.1em;text-transform:lowercase;color:var(--teal);
+    padding-bottom:0.5rem;border-bottom:1px solid rgba(212,175,55,0.6);}
   /* ── GIFTS (one fund) ── */
   .give-btns{display:flex;gap:10px;margin-top:1.4rem;}
   .gbtn{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;border:1.2px solid var(--gold);border-radius:4px;background:transparent;
@@ -402,7 +416,7 @@
   /* ── SECTION TITLE (serif + script pair) ── */
   .stitle-pair{text-align:center;line-height:1;}
   .stitle-pair .s1{font-family:'Cormorant SC',serif;font-weight:500;font-size:33pt;letter-spacing:0.12em;text-transform:lowercase;color:var(--teal);}
-  .stitle-pair .s2{font-family:'Pinyon Script',cursive;font-size:33pt;color:var(--teal);line-height:0.9;vertical-align:baseline;}
+  .stitle-pair .s2{margin-left:0.22em;font-family:'Pinyon Script',cursive;font-size:33pt;color:var(--teal);line-height:0.9;vertical-align:baseline;}
 
   /* ── FOOTER ── */
   .footer{position:relative;text-align:center;padding:4rem 1.6rem 3rem;overflow:hidden;}
@@ -435,7 +449,8 @@
     .welcome{font-size:16.5pt;}
     .note,.jlist p,.qa .a,.sched .tl-time,.todo,.lodge .meta{font-size:14.5pt;}
     .qa .q{font-size:15pt;}
-    .jlist h3,.qg summary,.item h3{font-size:13.5pt;}
+    .jlist h3,.qg-h,.tl-e{font-size:13.5pt;}
+    .tl-t{font-size:14.5pt;}
   }
 
 </style>
@@ -453,7 +468,7 @@
 
 <nav class="nav">
   <button class="lang" id="lang" data-en="Español" data-es="English">Español</button>
-  <a href="#celebration" data-go="celebration" data-en="celebration" data-es="celebración">celebration</a>
+  <a href="#schedule" data-go="schedule" data-en="schedule" data-es="agenda">schedule</a>
   <a href="#details" data-go="details" data-en="details" data-es="detalles">details</a>
   <a href="#journey" data-go="journey" data-en="journey" data-es="viaje">journey</a>
   <a href="#gifts" data-go="gifts" data-en="gifts" data-es="regalos">gifts</a>
@@ -482,18 +497,14 @@
 <div class="breaker rv"><img src="banana.png" alt="" aria-hidden="true"></div>
 
 <!-- ═══ SCHEDULE ═══ -->
-<section id="celebration" class="pad">
+<section id="schedule" class="pad">
   <div class="wrap">
-    <p class="stitle-pair rv"><span class="s1" data-en="the" data-es="la">the</span> <span class="s2" data-en="celebration" data-es="celebración">celebration</span></p>
+    <p class="stitle-pair rv"><span class="s1" data-en="the" data-es="la">the</span> <span class="s2" data-en="schedule" data-es="agenda">schedule</span></p>
     <hr class="rule rv">
     <div class="timeline sched rv">
-      <div class="item"><p class="day" data-en="july 6" data-es="6 de julio">july 6</p><h3 data-en="welcome dinner" data-es="cena de bienvenida">welcome dinner</h3><p class="tl-time" data-en="Café Colao, Jarabacoa · 7:00 pm" data-es="Café Colao, Jarabacoa · 7:00 pm">Café Colao, Jarabacoa · 7:00 pm</p></div>
-      <div class="item"><p class="day" data-en="july 7" data-es="7 de julio">july 7</p><div class="beats">
-        <div><h3 data-en="ceremony" data-es="ceremonia">ceremony</h3><p class="tl-time" data-en="2:00 pm" data-es="2:00 pm">2:00 pm</p></div>
-        <div><h3 data-en="cocktail hour" data-es="cóctel">cocktail hour</h3><p class="tl-time" data-en="right after the ceremony" data-es="justo después de la ceremonia">right after the ceremony</p></div>
-        <div><h3 data-en="reception" data-es="recepción">reception</h3><p class="tl-time" data-en="dinner, dancing &amp; toasts" data-es="cena, baile y brindis">dinner, dancing &amp; toasts</p></div>
-      </div></div>
-      <div class="item open"><p class="day" data-en="july 8" data-es="8 de julio">july 8</p><h3 data-en="the family farm" data-es="la finca familiar">the family farm</h3><p class="tl-time" data-en="No plans on the books. Anyone who'd like a slow day is welcome to visit the farm." data-es="Sin planes fijos. Quien quiera un día tranquilo es bienvenido a visitar la finca.">No plans on the books. Anyone who'd like a slow day is welcome to visit the farm.</p></div>
+      <div class="item"><p class="day" data-en="july 6" data-es="6 de julio">july 6</p><p class="tl-row"><span class="tl-t" data-en="7:00 pm" data-es="7:00 pm">7:00 pm</span><span class="tl-e" data-en="welcome dinner" data-es="cena de bienvenida">welcome dinner</span></p></div>
+      <div class="item"><p class="day" data-en="july 7" data-es="7 de julio">july 7</p><p class="tl-row"><span class="tl-t" data-en="2:00 pm" data-es="2:00 pm">2:00 pm</span><span class="tl-e" data-en="the wedding" data-es="la boda">the wedding</span></p></div>
+      <div class="item open"><p class="day" data-en="july 8" data-es="8 de julio">july 8</p><p class="tl-row"><span class="tl-t" data-en="all day" data-es="todo el día">all day</span><span class="tl-e" data-en="the family farm" data-es="la finca familiar">the family farm</span></p></div>
     </div>
   </div>
 </section>
@@ -506,36 +517,30 @@
     <p class="stitle-pair rv"><span class="s1" data-en="the" data-es="los">the</span> <span class="s2" data-en="details" data-es="detalles">details</span></p>
     <hr class="rule rv">
     <div class="rv">
-    <details class="qg" open><summary><span data-en="before you go" data-es="antes de viajar">before you go</span><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qg"><h3 class="qg-h"><span data-en="before you go" data-es="antes de viajar">before you go</span></h3>
     <div class="qa"><div class="q" data-en="When is the RSVP deadline?" data-es="¿Cuál es la fecha límite para confirmar?">When is the RSVP deadline?</div>
       <div class="a" data-en="March 27, 2027. To change your answers before then, find your party in the RSVP again." data-es="El 27 de marzo de 2027. Para cambiar sus respuestas antes de esa fecha, busquen su grupo en el RSVP otra vez.">March 27, 2027. To change your answers before then, find your party in the RSVP again.</div></div>
     <div class="qa"><div class="q" data-en="May I bring a guest?" data-es="¿Puedo llevar un acompañante?">May I bring a guest?</div>
       <div class="a" data-en="If a guest is included, their name appears alongside yours on the RSVP." data-es="Si su invitación incluye un acompañante, su nombre aparecerá junto al suyo en el RSVP.">If a guest is included, their name appears alongside yours on the RSVP.</div></div>
     <div class="qa"><div class="q" data-en="Are kids welcome?" data-es="¿Los niños son bienvenidos?">Are kids welcome?</div>
       <div class="a" data-en="Our celebration is adults-only. If you're traveling with little ones, we have a recommended nanny running a day care during the wedding." data-es="Nuestra celebración es solo para adultos. Si viajan con sus pequeños, tenemos una niñera recomendada que tendrá una guardería durante la boda.">Our celebration is adults-only. If you're traveling with little ones, we have a recommended nanny running a day care during the wedding.</div></div>
-    </details>
-    <details class="qg"><summary><span data-en="what to wear" data-es="qué ponerse">what to wear</span><span class="pm" aria-hidden="true"></span></summary>
+    </div>
+    <div class="qg"><h3 class="qg-h"><span data-en="what to wear" data-es="qué ponerse">what to wear</span></h3>
     <div class="qa"><div class="q" data-en="Does your wedding have a theme?" data-es="¿Su boda tiene un tema?">Does your wedding have a theme?</div>
       <div class="a" data-en="This is a celebration of not only our love but our land. Think outdoor jungle garden party: deep greens, ocean blues, warm gold." data-es="Esta es una celebración no solo de nuestro amor sino de nuestra tierra. Piensen en una fiesta de jardín tropical al aire libre: verdes profundos, azules oceánicos, dorado cálido.">This is a celebration of not only our love but our land. Think outdoor jungle garden party: deep greens, ocean blues, warm gold.</div></div>
     <div class="qa"><div class="q" data-en="What should I wear?" data-es="¿Qué debo usar?">What should I wear?</div>
       <div class="a" data-en='Creative Black Tie in shades of blue and/or green. We ask that all guests dress within our palette so the day feels whole. Inspiration on our <a href="https://pin.it/10qvcn334" target="_blank" rel="noopener">Pinterest</a>. The terrain includes grass and natural pathways: we recommend wedges, block heels, or elegant flats.' data-es='Creative Black Tie en tonos de azul y/o verde. Pedimos que todos se vistan dentro de nuestra paleta para que el día se sienta completo. Inspiración en nuestro <a href="https://pin.it/10qvcn334" target="_blank" rel="noopener">Pinterest</a>. El terreno incluye pasto y caminos naturales: recomendamos cuñas, tacones gruesos o zapatos planos elegantes.'>Creative Black Tie in shades of blue and/or green. We ask that all guests dress within our palette so the day feels whole. Inspiration on our <a href="https://pin.it/10qvcn334" target="_blank" rel="noopener">Pinterest</a>. The terrain includes grass and natural pathways: we recommend wedges, block heels, or elegant flats.</div></div>
     <div class="qa"><div class="q" data-en="Are there any colors to avoid?" data-es="¿Hay colores que deba evitar?">Are there any colors to avoid?</div>
       <div class="a" data-en="Anything outside shades of green and blue, including white, ivory, and cream." data-es="Cualquier color fuera de los tonos verdes y azules, incluyendo blanco, marfil y crema.">Anything outside shades of green and blue, including white, ivory, and cream.</div></div>
-    </details>
-    <details class="qg"><summary><span data-en="on the day" data-es="el día de la boda">on the day</span><span class="pm" aria-hidden="true"></span></summary>
-    <div class="qa"><div class="q" data-en="Where is the wedding being held?" data-es="¿Dónde será la boda?">Where is the wedding being held?</div>
-      <div class="a" data-en="In Jarabacoa, at a single venue for both the ceremony and the reception. Directions appear in your RSVP once you reply yes." data-es="En Jarabacoa, en un solo lugar para la ceremonia y la recepción. Las direcciones aparecen en su RSVP cuando confirmen que asistirán.">In Jarabacoa, at a single venue for both the ceremony and the reception. Directions appear in your RSVP once you reply yes.</div></div>
-    <div class="qa"><div class="q" data-en="Is the wedding indoors or outdoors?" data-es="¿La boda es en interior o al aire libre?">Is the wedding indoors or outdoors?</div>
-      <div class="a" data-en="Our ceremony will take place outdoors, beneath the towering pines Jarabacoa is famous for. The celebration then moves into the venue's covered, open-air hall for the reception." data-es="Nuestra ceremonia será al aire libre, bajo los altos pinos por los que Jarabacoa es famosa. Luego la celebración pasa al salón techado y abierto del lugar para la recepción.">Our ceremony will take place outdoors, beneath the towering pines Jarabacoa is famous for. The celebration then moves into the venue's covered, open-air hall for the reception.</div></div>
     <div class="qa"><div class="q" data-en="What will the weather be like?" data-es="¿Cómo estará el clima?">What will the weather be like?</div>
       <div class="a" data-en="Warm, lush, and alive: expect sunshine, heat, and humidity. Lightweight fabrics and breathable textures will keep you comfortable. Should it rain, a backup plan is ready for the ceremony, and the reception hall is fully covered." data-es="Cálido, verde y vibrante: esperen sol, calor y humedad. Telas ligeras y texturas transpirables los mantendrán cómodos. Si llueve, hay un plan alterno para la ceremonia, y el salón de la recepción está completamente techado.">Warm, lush, and alive: expect sunshine, heat, and humidity. Lightweight fabrics and breathable textures will keep you comfortable. Should it rain, a backup plan is ready for the ceremony, and the reception hall is fully covered.</div></div>
-    <div class="qa"><div class="q" data-en="Will there be transportation?" data-es="¿Habrá transporte?">Will there be transportation?</div>
-      <div class="a" data-en="There's no wedding-day shuttle. A rental car or a private driver is the easiest way to get around: see &lt;a href=&quot;#journey&quot;&gt;getting around&lt;/a&gt; under the journey." data-es="No habrá transporte organizado el día de la boda. Un carro alquilado o un chofer privado es lo más fácil: vean &lt;a href=&quot;#journey&quot;&gt;cómo moverse&lt;/a&gt; en el viaje.">There's no wedding-day shuttle. A rental car or a private driver is the easiest way to get around: see <a href="#journey">getting around</a> under the journey.</div></div>
-    <div class="qa"><div class="q" data-en="Where should I park?" data-es="¿Dónde debo estacionar?">Where should I park?</div>
-      <div class="a" data-en="Parking is available on-site." data-es="Hay estacionamiento en el lugar.">Parking is available on-site.</div></div>
+    </div>
+    <div class="qg"><h3 class="qg-h"><span data-en="on the day" data-es="el día de la boda">on the day</span></h3>
+    <div class="qa"><div class="q" data-en="Where is the wedding?" data-es="¿Dónde será la boda?">Where is the wedding?</div>
+      <div class="a" data-en="In Jarabacoa, at one venue for the whole day: the ceremony outdoors beneath the towering pines Jarabacoa is famous for, then the reception in the venue's covered, open-air hall. Directions appear in your RSVP once you reply yes." data-es="En Jarabacoa, en un solo lugar para todo el día: la ceremonia al aire libre, bajo los altos pinos por los que Jarabacoa es famosa, y luego la recepción en el salón techado y abierto del lugar. Las direcciones aparecen en su RSVP cuando confirmen que asistirán.">In Jarabacoa, at one venue for the whole day: the ceremony outdoors beneath the towering pines Jarabacoa is famous for, then the reception in the venue's covered, open-air hall. Directions appear in your RSVP once you reply yes.</div></div>
     <div class="qa"><div class="q" data-en="Can I take pictures during the wedding?" data-es="¿Puedo tomar fotos durante la boda?">Can I take pictures during the wedding?</div>
       <div class="a" data-en="Please keep phones, cameras, and recording devices away throughout the ceremony. At the reception, we hope you'll savor the moment and let our photo and video teams capture the day. We've poured our hearts into creating an atmosphere where everyone can be fully present. Thank you for honoring this request." data-es="Por favor mantengan teléfonos, cámaras y dispositivos de grabación guardados durante toda la ceremonia. En la recepción, esperamos que disfruten el momento y dejen que nuestro equipo de foto y video capture el día. Hemos puesto todo nuestro corazón en crear una atmósfera donde todos puedan estar plenamente presentes. Gracias por respetar esta solicitud.">Please keep phones, cameras, and recording devices away throughout the ceremony. At the reception, we hope you'll savor the moment and let our photo and video teams capture the day. We've poured our hearts into creating an atmosphere where everyone can be fully present. Thank you for honoring this request.</div></div>
-    </details>
+    </div>
     </div>
   </div>
 </section>
@@ -554,11 +559,12 @@
       <div><h3 data-en="getting in" data-es="cómo llegar">getting in</h3>
         <p data-en="Fly into Santiago (STI), the closest airport. Jarabacoa is about 25 miles away, or 45 minutes to an hour by car depending on traffic." data-es="Vuelen a Santiago (STI), el aeropuerto más cercano. Jarabacoa queda a unas 25 millas (40 km), o de 45 minutos a una hora en carro según el tráfico.">Fly into Santiago (STI), the closest airport. Jarabacoa is about 25 miles away, or 45 minutes to an hour by car depending on traffic.</p></div>
       <div><h3 data-en="getting around" data-es="cómo moverse">getting around</h3>
-        <p data-en="Rideshare apps like Uber work in Jarabacoa, but pickups can be slow and availability is thin outside town, so plan ahead: a rental car or a private driver is the easiest way to get around. Reach out and we'll share our recommendation." data-es="Aplicaciones como Uber funcionan en Jarabacoa, pero pueden tardar y hay pocos carros fuera del pueblo, así que planifiquen con tiempo: un carro alquilado o un chofer privado es lo más fácil. Escríbannos y les compartimos nuestra recomendación.">Rideshare apps like Uber work in Jarabacoa, but pickups can be slow and availability is thin outside town, so plan ahead: a rental car or a private driver is the easiest way to get around. Reach out and we'll share our recommendation.</p></div>
+        <p data-en="Rideshare apps like Uber work in Jarabacoa, but pickups can be slow and availability is thin outside town, so plan ahead: a rental car or a private driver is the easiest way to get around. There's no wedding-day shuttle, and parking is available at the venue. Reach out and we'll share our recommendation." data-es="Aplicaciones como Uber funcionan en Jarabacoa, pero pueden tardar y hay pocos carros fuera del pueblo, así que planifiquen con tiempo: un carro alquilado o un chofer privado es lo más fácil. No habrá transporte organizado el día de la boda, y hay estacionamiento en el lugar. Escríbannos y les compartimos nuestra recomendación.">Rideshare apps like Uber work in Jarabacoa, but pickups can be slow and availability is thin outside town, so plan ahead: a rental car or a private driver is the easiest way to get around. There's no wedding-day shuttle, and parking is available at the venue. Reach out and we'll share our recommendation.</p></div>
       <div><h3 data-en="currency" data-es="moneda">currency</h3>
         <p data-en="Dominican pesos (DOP). US dollars are widely accepted, and ATMs are in the larger tourist areas of Jarabacoa." data-es="Pesos dominicanos (DOP). Los dólares se aceptan en muchos lugares, y hay cajeros automáticos en las zonas más turísticas de Jarabacoa.">Dominican pesos (DOP). US dollars are widely accepted, and ATMs are in the larger tourist areas of Jarabacoa.</p></div>
       <div><h3 data-en="things to do" data-es="qué hacer">things to do</h3>
-        <ul class="todo"><li data-en="horseback to Salto Baiguate" data-es="cabalgata al Salto Baiguate">horseback to Salto Baiguate</li><li data-en="paragliding" data-es="parapente">paragliding</li><li data-en="coffee farm tours" data-es="tours de fincas de café">coffee farm tours</li><li data-en="white-water rafting" data-es="rafting en aguas bravas">white-water rafting</li><li data-en="ATVs" data-es="cuatrimotos">ATVs</li><li data-en="canyoning" data-es="barranquismo">canyoning</li><li data-en="river trekking" data-es="senderismo de río">river trekking</li></ul></div>
+        <p data-en="Waterfalls, rivers, coffee and open sky: our favorite ways to spend a free day in the mountains." data-es="Cascadas, ríos, café y cielo abierto: nuestras formas favoritas de pasar un día libre en la montaña.">Waterfalls, rivers, coffee and open sky: our favorite ways to spend a free day in the mountains.</p>
+        <button type="button" class="open-stay" data-sheet="todoOv"><span data-en="see things to do" data-es="ver qué hacer">see things to do</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
       <div><h3 data-en="where to stay" data-es="dónde hospedarse">where to stay</h3>
         <p data-en="Houses, cabins and hotels near the venue, with drive times and wedding-guest deals." data-es="Casas, cabañas y hoteles cerca de la boda, con tiempos en carro y ofertas para invitados.">Houses, cabins and hotels near the venue, with drive times and wedding-guest deals.</p>
         <button type="button" class="open-stay" id="openStay" data-stay><span data-en="see places to stay" data-es="ver dónde hospedarse">see places to stay</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
@@ -668,6 +674,28 @@
   </div>
 </section>
 
+<!-- ═══ THINGS TO DO (sheet) ═══ -->
+<div class="stay-ov" id="todoOv" hidden>
+  <div class="stay-sheet" role="dialog" aria-modal="true" aria-label="Things to do">
+    <button type="button" class="stay-close" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="wrap">
+    <p class="stitle-pair"><span class="s1" data-en="things to" data-es="qué">things to</span> <span class="s2" data-en="do" data-es="hacer">do</span></p>
+    <hr class="rule">
+    <p class="note" style="margin-bottom:0;" data-en="Jarabacoa is known for its rivers, waterfalls and mountain air. A few favorites, all close to town." data-es="Jarabacoa es conocida por sus ríos, cascadas y aire de montaña. Algunas favoritas, todas cerca del pueblo.">Jarabacoa is known for its rivers, waterfalls and mountain air. A few favorites, all close to town.</p>
+    <div class="tlist">
+      <div class="tcard"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6c3-2 5 0 8-2"/><path d="M9 7v9M12 6v11M15 5v10"/><path d="M5 20c2-1.5 4-1.5 7 0s5 1.5 7 0"/></svg><div class="tbody"><a class="tname" href="https://www.godominicanrepublic.com/que-hacer/salto-de-baiguate" target="_blank" rel="noopener" data-en="Salto de Baiguate" data-es="Salto de Baiguate">Salto de Baiguate</a><p class="tdesc" data-en="An emerald pool beneath an 80-foot fall, down wooden steps into the canyon. Locals swim here." data-es="Una poza verde esmeralda bajo una cascada de 25 metros, bajando escalones de madera al cañón. La gente del lugar se baña aquí.">An emerald pool beneath an 80-foot fall, down wooden steps into the canyon. Locals swim here.</p><p class="tmeta" data-en="20 min from town" data-es="20 min del pueblo">20 min from town</p></div></div>
+      <div class="tcard"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20v-6l-2-2 3-5 3 1 3-3 1 3 4 1 2 4-2 1-2-2-2 3v5"/><path d="M10 14h5"/></svg><div class="tbody"><a class="tname" href="https://www.explore-share.com/trip/horseback-riding-to-the-baiguate-waterfall-near-jarabacoa-half-day" target="_blank" rel="noopener" data-en="Horseback to the falls" data-es="A caballo a la cascada">Horseback to the falls</a><p class="tdesc" data-en="A slow ride through farm villages and cilantro fields, ending at Salto de Baiguate." data-es="Un paseo tranquilo entre campos y pueblitos, hasta el Salto de Baiguate.">A slow ride through farm villages and cilantro fields, ending at Salto de Baiguate.</p><p class="tmeta" data-en="half day" data-es="medio día">half day</p></div></div>
+      <div class="tcard"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2 2 0 0 1 0 4H16"/><path d="M9 4c-1 1.5 1 2.5 0 4M12 4c-1 1.5 1 2.5 0 4"/></svg><div class="tbody"><a class="tname" href="https://www.civitatis.com/en/jarabacoa/monte-alto-coffee-farm-tour/" target="_blank" rel="noopener" data-en="Coffee farm tour" data-es="Tour de café">Coffee farm tour</a><p class="tdesc" data-en="Café Monte Alto, minutes from downtown: tree to cup, ending with tastings." data-es="Café Monte Alto, a minutos del centro: del árbol a la taza, con degustación al final.">Café Monte Alto, minutes from downtown: tree to cup, ending with tastings.</p><p class="tmeta" data-en="about 2 hrs" data-es="unas 2 horas">about 2 hrs</p></div></div>
+      <div class="tcard"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8c5-5 13-5 18 0"/><path d="M3 8l8 9M21 8l-8 9M12 4v13"/><circle cx="12" cy="19" r="1.4"/></svg><div class="tbody"><a class="tname" href="https://www.civitatis.com/en/jarabacoa/paragliding-jarabacoa" target="_blank" rel="noopener" data-en="Paragliding" data-es="Parapente">Paragliding</a><p class="tdesc" data-en="A tandem flight over the valley and the town. No experience needed." data-es="Un vuelo en tándem sobre el valle y el pueblo. No hace falta experiencia.">A tandem flight over the valley and the town. No experience needed.</p><p class="tmeta" data-en="15 to 30 min in the air" data-es="15 a 30 min en el aire">15 to 30 min in the air</p></div></div>
+      <div class="tcard"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-2 3H5z"/><path d="M8 15l-2-7M15 15l3-7"/><path d="M2 21c3-1.5 5-1.5 8 0s5 1.5 8 0"/></svg><div class="tbody"><a class="tname" href="https://www.civitatis.com/en/jarabacoa/rafting-yaque-norte-river" target="_blank" rel="noopener" data-en="White-water rafting" data-es="Rafting">White-water rafting</a><p class="tdesc" data-en="The Yaque del Norte, the longest river in the country, with a guide in every raft." data-es="El Yaque del Norte, el río más largo del país, con guía en cada balsa.">The Yaque del Norte, the longest river in the country, with a guide in every raft.</p><p class="tmeta" data-en="3 hrs" data-es="3 horas">3 hrs</p></div></div>
+      <div class="tcard"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="M5 4h14"/><path d="M12 9c3 0 3 3 0 3s-3 3 0 3"/><path d="M7 21h10"/></svg><div class="tbody"><p class="tname" data-en="Canyoning" data-es="Barranquismo">Canyoning</p><p class="tdesc" data-en="Jump, slide and rappel your way down the Baiguate river canyon." data-es="Salten, deslícense y bajen en rapel por el cañón del río Baiguate.">Jump, slide and rappel your way down the Baiguate river canyon.</p><p class="tmeta" data-en="4 hrs" data-es="4 horas">4 hrs</p></div></div>
+      <div class="tcard"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6M7 13l3-4h5l2 4"/><path d="M12 9V6h3"/></svg><div class="tbody"><p class="tname" data-en="ATVs" data-es="Cuatrimotos">ATVs</p><p class="tdesc" data-en="Mud, mountain roads and river crossings." data-es="Lodo, caminos de montaña y cruces de río.">Mud, mountain roads and river crossings.</p><p class="tmeta" data-en="half day" data-es="medio día">half day</p></div></div>
+      <div class="tcard"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7c3-2 5 2 9 0s6-2 9 0"/><path d="M3 12c3-2 5 2 9 0s6-2 9 0"/><path d="M3 17c3-2 5 2 9 0s6-2 9 0"/></svg><div class="tbody"><p class="tname" data-en="River trekking" data-es="Senderismo de río">River trekking</p><p class="tdesc" data-en="Walk the riverbeds between swimming holes." data-es="Caminen por el río entre pozas para bañarse.">Walk the riverbeds between swimming holes.</p><p class="tmeta" data-en="half day" data-es="medio día">half day</p></div></div>
+    </div>
+    </div>
+  </div>
+</div>
+
 <!-- ═══ WHERE TO STAY (sheet) ═══ -->
 <div class="stay-ov" id="stayOv" hidden>
   <div class="stay-sheet" id="stay" role="dialog" aria-modal="true" aria-label="Where to stay">
@@ -743,8 +771,8 @@
     });
   });
 
-  /* older links (#schedule, #qa, #travel) still land on the renamed sections */
-  (function(){ var old = {'#schedule':'celebration','#qa':'details','#travel':'journey'}[location.hash];
+  /* older links (#celebration, #qa, #travel) still land on the renamed sections */
+  (function(){ var old = {'#celebration':'schedule','#qa':'details','#travel':'journey'}[location.hash];
     if (old) setTimeout(function(){ document.getElementById(old).scrollIntoView(); }, 50); })();
   /* ── Jump nav ── */
   document.querySelectorAll('[data-go]').forEach(function(a){
@@ -1287,6 +1315,17 @@
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !ov.hidden) close(); });
   })();
 
+  /* ── Things to do sheet ── */
+  (function(){
+    var ov = document.getElementById('todoOv'), from = null;
+    function close(){ ov.hidden = true; document.body.classList.remove('sheet-open'); if (from) from.focus(); }
+    document.querySelectorAll('[data-sheet="todoOv"]').forEach(function(b){
+      b.addEventListener('click', function(){ from = b; ov.hidden = false; document.body.classList.add('sheet-open'); ov.querySelector('.stay-sheet').scrollTop = 0; ov.querySelector('[data-close]').focus(); });
+    });
+    ov.querySelector('[data-close]').addEventListener('click', close);
+    ov.addEventListener('click', function(e){ if (e.target === ov) close(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !ov.hidden) close(); });
+  })();
   /* ── Countdown to 07·07·27 ── */
   (function(){
     var target=new Date(2027,6,7,14,0,0).getTime();
