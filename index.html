@@ -996,7 +996,7 @@
       'UID:wedding-20270707@danisajulian.com','DTSTAMP:20261208T000000Z',
       'DTSTART:20270707T180000Z','DTEND:20270708T040000Z',
       'SUMMARY:' + t('Danisa & Julian\u2019s wedding', 'Boda de Danisa & Julian'),
-      'LOCATION:Escuela Nacional Forestal\\, Jarabacoa\\, Dominican Republic',
+      'LOCATION:' + t('National Forestry School (Escuela Nacional Forestal)', 'Escuela Nacional Forestal') + '\\, Jarabacoa\\, ' + t('Dominican Republic', 'Rep\u00fablica Dominicana'),
       'URL:https://danisajulian.com/',
       'DESCRIPTION:' + t('Ceremony at 2:00 pm under the pines. Directions: ', 'Ceremonia a las 2:00 pm bajo los pinos. C\u00f3mo llegar: ') + VENUE_MAP,
       'END:VEVENT','END:VCALENDAR'].join('\r\n');
@@ -1014,7 +1014,7 @@
     var yes = (ppl || []).some(function(p){ return p.attending === 'yes'; });
     el.style.display = yes ? '' : 'none';
     if (!yes){ el.innerHTML = ''; return; }
-    el.innerHTML = t('See you under the pines at the Escuela Nacional Forestal. ', 'Nos vemos bajo los pinos en la Escuela Nacional Forestal. ')
+    el.innerHTML = t('See you under the pines at the National Forestry School. ', 'Nos vemos bajo los pinos en la Escuela Nacional Forestal. ')
       + '<a href="' + VENUE_MAP + '" target="_blank" rel="noopener">'
       + t('Get directions', 'C\u00f3mo llegar') + '</a>';
     el.innerHTML += '<div class="venue-map"><iframe src="' + VENUE_EMBED + '" title="' + t('Map to the venue','Mapa del lugar') + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
