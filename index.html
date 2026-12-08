@@ -339,6 +339,8 @@
   .rsvp-panel .relook{opacity:0.7;}
   /* venue + map: shown only to parties with at least one yes */
   .rsvp-panel .venue-reveal{margin:0 0 1.4rem;text-align:center;color:var(--wood);font-family:'Cormorant Garamond',serif;font-weight:400;font-size:13pt;line-height:1.5;}
+  .rsvp-panel .venue-map{margin-top:1rem;border:1px solid rgba(212,175,55,0.6);border-radius:4px;overflow:hidden;line-height:0;}
+  .rsvp-panel .venue-map iframe{display:block;width:100%;height:260px;border:0;}
   .rsvp-panel .venue-reveal a{color:var(--wood);text-decoration:underline;text-underline-offset:3px;}
 
   /* ── TIMELINE (schedule + travel anchor) ── */
@@ -956,7 +958,8 @@
   }
 
   /* the venue and map link are revealed only once someone in the party says yes */
-  var VENUE_MAP = 'https://maps.app.goo.gl/7ogzSEX7p6DBLrjp8';
+  var VENUE_MAP = 'https://maps.app.goo.gl/sVBbZkdBxkbdw7dE7';
+  var VENUE_EMBED = 'https://www.google.com/maps/embed?pb=!1m16!1m11!1m3!1d3!2d-70.60564139820026!3d19.124619188026145!2m2!1f0!2f90!3m2!1i1024!2i768!4f75!3m3!1m2!1s0x8eb02fcc5ea8dd2f%3A0x69a4c252389d91bb!2sNational%20Forestry%20School!4v1796689782393';
   function fillVenue(id, ppl){
     var el = document.getElementById(id);
     var yes = (ppl || []).some(function(p){ return p.attending === 'yes'; });
@@ -966,6 +969,7 @@
                      'La ceremonia y la recepci\u00f3n ser\u00e1n en el mismo lugar en Jarabacoa. ')
       + '<a href="' + VENUE_MAP + '" target="_blank" rel="noopener">'
       + t('Get directions on Google Maps', 'C\u00f3mo llegar en Google Maps') + '</a>.';
+    el.innerHTML += '<div class="venue-map"><iframe src="' + VENUE_EMBED + '" title="' + t('Map to the venue','Mapa del lugar') + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
   }
 
   /* returning guest: their last reply, filled back into the form */
