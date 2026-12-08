@@ -591,6 +591,14 @@
           </div>
         </div>
         <div class="party-q field">
+          <label class="flabel" data-en="traveling with kids? let us know if you'd like child care during the wedding" data-es="¿viajan con niños? díganos si les interesa el cuidado de niños durante la boda">traveling with kids? let us know if you'd like child care during the wedding</label>
+          <div class="toggle2" id="kidsToggle">
+            <button type="button" data-val="yes" data-en="yes, interested" data-es="sí, nos interesa">yes, interested</button>
+            <button type="button" data-val="no" data-en="no, thank you" data-es="no, gracias">no, thank you</button>
+          </div>
+          <input class="inp" id="kidsNote" style="display:none;margin-top:0.7rem;" placeholder="How many kids, and their ages (optional)">
+        </div>
+        <div class="party-q field">
           <label class="flabel" for="song" data-en="a song that has to play" data-es="una canción que no puede faltar">a song that has to play</label>
           <input class="inp" id="song" placeholder="Artist — Title">
         </div>
@@ -815,6 +823,7 @@
   var currentParty = null;   // {party, members:[{name}]}
   var people = [];           // [{name, attending, dietary}]
   var transport = '';
+  var kids = '';
 
   function digitsOf(v){ return (v || '').replace(/\D/g, ''); }
 
@@ -828,6 +837,7 @@
 
   function setLangBits(){
     finder.placeholder = t('Name or phone number', 'Nombre o teléfono');
+    document.getElementById('kidsNote').placeholder = t('How many kids, and their ages (optional)', 'Cuántos niños y sus edades (opcional)');
     relook.textContent = currentParty
       ? t('Not your party? Look up someone else', '¿No es su grupo? Busque a otra persona')
       : '';
@@ -954,6 +964,7 @@
     transport = '';
     transportToggle.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
     ['song','wishes','honeymoon'].forEach(function(id){ document.getElementById(id).value = ''; });
+    setKids('');
   }
 
   function applyPrior(pr){
@@ -970,6 +981,11 @@
     if (pr.transport){
       var want = /^(yes|si|sí)/i.test(pr.transport) ? 'yes' : 'no';
       var b = transportToggle.querySelector('button[data-val="' + want + '"]'); if (b) b.click();
+    }
+    if (pr.childcare){
+      var cc = String(pr.childcare);
+      setKids(/^(yes|si|sí)/i.test(cc) ? 'yes' : 'no');
+      document.getElementById('kidsNote').value = cc.indexOf(':') > -1 ? cc.slice(cc.indexOf(':') + 1).trim() : '';
     }
     document.getElementById('song').value = pr.song || '';
     document.getElementById('wishes').value = pr.wishes || '';
@@ -1102,6 +1118,25 @@
     });
   });
 
+  /* child care interest: yes / no, plus an optional note on yes */
+  var kidsToggle = document.getElementById('kidsToggle');
+  var kidsNote = document.getElementById('kidsNote');
+  function setKids(val){
+    var kidsToggle = document.getElementById('kidsToggle'), kidsNote = document.getElementById('kidsNote');
+    kids = val;
+    kidsToggle.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-val') === val); });
+    kidsNote.style.display = val === 'yes' ? 'block' : 'none';
+    if (val !== 'yes') kidsNote.value = '';
+  }
+  kidsToggle.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click', function(){ setKids(b.getAttribute('data-val')); });
+  });
+  function childcareValue(){
+    if (kids !== 'yes') return kids;
+    var note = (kidsNote.value || '').trim();
+    return note ? 'yes: ' + note : 'yes';
+  }
+
   function anyAttending(){ return people.some(function(p){ return p.attending === 'yes'; }); }
   function allAnswered(){ return people.length && people.every(function(p){ return p.attending !== null; }); }
 
@@ -1122,6 +1157,7 @@
       song: (document.getElementById('song').value || '').trim(),
       wishes: (document.getElementById('wishes').value || '').trim(),
       honeymoon: (document.getElementById('honeymoon').value || '').trim(),
+      childcare: childcareValue(),
       language: lang
     };
     submitBtn.disabled = true;
