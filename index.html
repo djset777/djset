@@ -16,7 +16,7 @@
     --teal-soft:#3B7370;  /* muted teal for quiet lines */
     --gold:#D4AF37;      /* rare accent */
     --wood:#E8DCC4;
-    --ground:#F2ECDE;   /* page background */      /* linen ground */
+    --ground:#F2EDE2;   /* page background */      /* linen ground */
     --forest:#014421;
     --navy:#003153;
     --dark:#12261F;      /* body text on linen */
@@ -43,7 +43,7 @@
     height:calc(var(--nav-h) + env(safe-area-inset-top,0px));
     padding-top:env(safe-area-inset-top,0px);
     display:flex;align-items:center;justify-content:center;gap:1.5rem;
-    background:rgba(242,236,222,0.86);
+    background:rgba(242,237,226,0.86);
     backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
   }
   .nav .lang{
@@ -196,12 +196,12 @@
   .welc hr{width:60px;border:0;border-top:1px solid var(--gold);margin:4px 0 8px;}
   .welc-sub{font-family:'Cormorant Garamond',serif;font-size:14pt;line-height:1.45;margin:0 0 10px;}
   .welc button{width:220px;padding:14px 0;font-family:'Cormorant SC',serif;font-weight:600;font-size:14pt;letter-spacing:0.1em;color:var(--teal);background:transparent;border:1px solid var(--gold);border-radius:2px;cursor:pointer;}
-  .welc button:active,.welc button:hover{background:var(--teal);color:#F2EDE6;outline:none;}
+  .welc button:active,.welc button:hover{background:var(--teal);color:var(--ground);outline:none;}
   .stay-ov{position:fixed;inset:0;z-index:150;background:rgba(1,38,31,.35);display:flex;align-items:stretch;justify-content:center;}
   .stay-sheet{position:relative;width:100%;max-width:640px;background:var(--ground);overflow-y:auto;overscroll-behavior:contain;padding:0 0 3rem;}
   @media(min-width:700px){.stay-ov{align-items:center;padding:4vh 0;}.stay-sheet{max-height:92vh;border-radius:10px;box-shadow:0 24px 60px rgba(1,38,31,.3);}}
   .stay-close{position:sticky;top:0.6rem;margin:0.6rem 0.6rem -1.6rem auto;display:flex;width:44px;height:44px;align-items:center;justify-content:center;
-    border:none;border-radius:50%;background:rgba(242,237,230,.92);cursor:pointer;z-index:2;}
+    border:none;border-radius:50%;background:rgba(242,237,226,.92);cursor:pointer;z-index:2;}
   .stay-close svg{width:18px;height:18px;stroke:var(--teal);stroke-width:1.8;stroke-linecap:round;fill:none;}
   body.sheet-open{overflow:hidden;}
   .tlist{margin-top:1.4rem;}
