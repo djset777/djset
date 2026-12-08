@@ -965,10 +965,9 @@
     var yes = (ppl || []).some(function(p){ return p.attending === 'yes'; });
     el.style.display = yes ? '' : 'none';
     if (!yes){ el.innerHTML = ''; return; }
-    el.innerHTML = t('Both the ceremony and the reception are at the same venue in Jarabacoa. ',
-                     'La ceremonia y la recepci\u00f3n ser\u00e1n en el mismo lugar en Jarabacoa. ')
+    el.innerHTML = t('See you under the pines. ', 'Nos vemos bajo los pinos. ')
       + '<a href="' + VENUE_MAP + '" target="_blank" rel="noopener">'
-      + t('Get directions on Google Maps', 'C\u00f3mo llegar en Google Maps') + '</a>.';
+      + t('Get directions', 'C\u00f3mo llegar') + '</a>';
     el.innerHTML += '<div class="venue-map"><iframe src="' + VENUE_EMBED + '" title="' + t('Map to the venue','Mapa del lugar') + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
   }
 
