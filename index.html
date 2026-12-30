@@ -266,6 +266,8 @@
   .looks-h{font-family:'Cormorant SC',serif;font-weight:600;font-size:12pt;letter-spacing:0.1em;text-transform:lowercase;text-align:center;color:var(--teal);margin-top:26px;}
   .looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px;}
   .looks figure{margin:0;}
+  #looksBtn .lk-hide,#looksBtn[aria-expanded="true"] .lk-see,#looksBtn[aria-expanded="true"] .lk-v{display:none;}
+  #looksBtn[aria-expanded="true"] .lk-hide{display:inline;}
   .looks img{display:block;width:100%;height:auto;}
   .looks figcaption{font-size:12pt;line-height:1.25;text-align:center;color:var(--teal);margin-top:9px;}
 
@@ -593,6 +595,8 @@ try{ if(!/[?&](es|en|lang=es|lang=en)\b/.test(location.search) && !localStorage.
       <div class="a" data-en="This is a celebration of not only our love but our land. Think outdoor jungle garden party: deep greens, ocean blues, warm gold." data-es="Esta es una celebración no solo de nuestro amor sino de nuestra tierra. Piensen en una fiesta de jardín tropical al aire libre: verdes profundos, azules oceánicos, dorado cálido.">This is a celebration of not only our love but our land. Think outdoor jungle garden party: deep greens, ocean blues, warm gold.</div></div>
     <div class="qa"><div class="q" data-en="What should I wear?" data-es="¿Qué debo usar?">What should I wear?</div>
       <div class="a" data-en='Creative Black Tie in shades of blue and/or green. We ask that all guests dress within our palette so the day feels whole. Inspiration on our <a href="https://pin.it/10qvcn334" target="_blank" rel="noopener">Pinterest</a>. The terrain includes grass and natural pathways: we recommend wedges, block heels, or elegant flats.' data-es='Creative Black Tie en tonos de azul y/o verde. Pedimos que todos se vistan dentro de nuestra paleta para que el día se sienta completo. Inspiración en nuestro <a href="https://pin.it/10qvcn334" target="_blank" rel="noopener">Pinterest</a>. El terreno incluye pasto y caminos naturales: recomendamos cuñas, tacones gruesos o zapatos planos elegantes.'>Creative Black Tie in shades of blue and/or green. We ask that all guests dress within our palette so the day feels whole. Inspiration on our <a href="https://pin.it/10qvcn334" target="_blank" rel="noopener">Pinterest</a>. The terrain includes grass and natural pathways: we recommend wedges, block heels, or elegant flats.</div>
+      <button type="button" class="open-stay" id="looksBtn" aria-expanded="false" aria-controls="looksBox"><span class="lk-see" data-en="see outfit ideas" data-es="ver ideas de atuendos">see outfit ideas</span><span class="lk-hide" data-en="hide outfit ideas" data-es="ocultar ideas de atuendos">hide outfit ideas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lk-v" d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+      <div id="looksBox" hidden>
       <p class="looks-h" data-en="gowns &amp; jumpsuits" data-es="vestidos y enterizos">gowns &amp; jumpsuits</p>
       <div class="looks">
         <figure><img src="looks/emerald-gown.webp" width="480" height="1152" alt="" loading="lazy"><figcaption data-en="Emerald satin gown" data-es="Vestido de satén esmeralda">Emerald satin gown</figcaption></figure>
@@ -604,6 +608,7 @@ try{ if(!/[?&](es|en|lang=es|lang=en)\b/.test(location.search) && !localStorage.
         <figure><img src="looks/green-tuxedo.webp" width="480" height="1152" alt="" loading="lazy"><figcaption data-en="Forest green tuxedo" data-es="Esmoquin verde bosque">Forest green tuxedo</figcaption></figure>
         <figure><img src="looks/navy-tuxedo.webp" width="480" height="1152" alt="" loading="lazy"><figcaption data-en="Navy tuxedo" data-es="Esmoquin azul marino">Navy tuxedo</figcaption></figure>
         <figure><img src="looks/teal-suit.webp" width="480" height="1152" alt="" loading="lazy"><figcaption data-en="Teal three-piece suit" data-es="Traje verde petróleo de tres piezas">Teal three-piece suit</figcaption></figure>
+      </div>
       </div>
     </div>
     <div class="qa"><div class="q" data-en="Are there any colors to avoid?" data-es="¿Hay colores que deba evitar?">Are there any colors to avoid?</div>
@@ -1400,6 +1405,12 @@ try{ if(!/[?&](es|en|lang=es|lang=en)\b/.test(location.search) && !localStorage.
     cls.addEventListener('click', close);
     ov.addEventListener('click', function(e){ if (e.target === ov) close(); });
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !ov.hidden) close(); });
+  })();
+
+  /* ── Outfit lookbook: closed until tapped (DJ) ── */
+  (function(){
+    var b = document.getElementById('looksBtn'), box = document.getElementById('looksBox');
+    b.addEventListener('click', function(){ box.hidden = !box.hidden; b.setAttribute('aria-expanded', String(!box.hidden)); });
   })();
 
   /* ── Things to do sheet ── */
