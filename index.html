@@ -262,6 +262,13 @@
   .qa .a{font-size:13pt;color:var(--teal);}
   .qa .a a{color:var(--teal);text-decoration:underline;text-underline-offset:2px;}
 
+  /* ── OUTFIT LOOKBOOK (under "What should I wear?") ── */
+  .looks-h{font-family:'Cormorant SC',serif;font-weight:600;font-size:12pt;letter-spacing:0.1em;text-transform:lowercase;text-align:center;color:var(--teal);margin-top:26px;}
+  .looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px;}
+  .looks figure{margin:0;}
+  .looks img{display:block;width:100%;height:auto;}
+  .looks figcaption{font-size:12pt;line-height:1.25;text-align:center;color:var(--teal);margin-top:9px;}
+
   /* ── GIFTS ── */
   .gintro{font-size:13pt;color:var(--teal);text-align:center;margin-bottom:2rem;}
   .cards{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;}
@@ -585,7 +592,20 @@ try{ if(!/[?&](es|en|lang=es|lang=en)\b/.test(location.search) && !localStorage.
     <div class="qa"><div class="q" data-en="Does your wedding have a theme?" data-es="¿Su boda tiene un tema?">Does your wedding have a theme?</div>
       <div class="a" data-en="This is a celebration of not only our love but our land. Think outdoor jungle garden party: deep greens, ocean blues, warm gold." data-es="Esta es una celebración no solo de nuestro amor sino de nuestra tierra. Piensen en una fiesta de jardín tropical al aire libre: verdes profundos, azules oceánicos, dorado cálido.">This is a celebration of not only our love but our land. Think outdoor jungle garden party: deep greens, ocean blues, warm gold.</div></div>
     <div class="qa"><div class="q" data-en="What should I wear?" data-es="¿Qué debo usar?">What should I wear?</div>
-      <div class="a" data-en='Creative Black Tie in shades of blue and/or green. We ask that all guests dress within our palette so the day feels whole. Inspiration on our <a href="https://pin.it/10qvcn334" target="_blank" rel="noopener">Pinterest</a>. The terrain includes grass and natural pathways: we recommend wedges, block heels, or elegant flats.' data-es='Creative Black Tie en tonos de azul y/o verde. Pedimos que todos se vistan dentro de nuestra paleta para que el día se sienta completo. Inspiración en nuestro <a href="https://pin.it/10qvcn334" target="_blank" rel="noopener">Pinterest</a>. El terreno incluye pasto y caminos naturales: recomendamos cuñas, tacones gruesos o zapatos planos elegantes.'>Creative Black Tie in shades of blue and/or green. We ask that all guests dress within our palette so the day feels whole. Inspiration on our <a href="https://pin.it/10qvcn334" target="_blank" rel="noopener">Pinterest</a>. The terrain includes grass and natural pathways: we recommend wedges, block heels, or elegant flats.</div></div>
+      <div class="a" data-en='Creative Black Tie in shades of blue and/or green. We ask that all guests dress within our palette so the day feels whole. Inspiration on our <a href="https://pin.it/10qvcn334" target="_blank" rel="noopener">Pinterest</a>. The terrain includes grass and natural pathways: we recommend wedges, block heels, or elegant flats.' data-es='Creative Black Tie en tonos de azul y/o verde. Pedimos que todos se vistan dentro de nuestra paleta para que el día se sienta completo. Inspiración en nuestro <a href="https://pin.it/10qvcn334" target="_blank" rel="noopener">Pinterest</a>. El terreno incluye pasto y caminos naturales: recomendamos cuñas, tacones gruesos o zapatos planos elegantes.'>Creative Black Tie in shades of blue and/or green. We ask that all guests dress within our palette so the day feels whole. Inspiration on our <a href="https://pin.it/10qvcn334" target="_blank" rel="noopener">Pinterest</a>. The terrain includes grass and natural pathways: we recommend wedges, block heels, or elegant flats.</div>
+      <p class="looks-h" data-en="gowns &amp; jumpsuits" data-es="vestidos y enterizos">gowns &amp; jumpsuits</p>
+      <div class="looks">
+        <figure><img src="looks/emerald-gown.webp" width="480" height="1152" alt="" loading="lazy"><figcaption data-en="Emerald satin gown" data-es="Vestido de satén esmeralda">Emerald satin gown</figcaption></figure>
+        <figure><img src="looks/teal-jumpsuit.webp" width="480" height="1152" alt="" loading="lazy"><figcaption data-en="Teal caped jumpsuit" data-es="Enterizo verde petróleo con capa">Teal caped jumpsuit</figcaption></figure>
+        <figure><img src="looks/sapphire-gown.webp" width="480" height="1152" alt="" loading="lazy"><figcaption data-en="Sapphire pleated gown" data-es="Vestido plisado azul zafiro">Sapphire pleated gown</figcaption></figure>
+      </div>
+      <p class="looks-h" data-en="suits &amp; tuxedos" data-es="trajes y esmóquines">suits &amp; tuxedos</p>
+      <div class="looks">
+        <figure><img src="looks/green-tuxedo.webp" width="480" height="1152" alt="" loading="lazy"><figcaption data-en="Forest green tuxedo" data-es="Esmoquin verde bosque">Forest green tuxedo</figcaption></figure>
+        <figure><img src="looks/navy-tuxedo.webp" width="480" height="1152" alt="" loading="lazy"><figcaption data-en="Navy tuxedo" data-es="Esmoquin azul marino">Navy tuxedo</figcaption></figure>
+        <figure><img src="looks/teal-suit.webp" width="480" height="1152" alt="" loading="lazy"><figcaption data-en="Teal three-piece suit" data-es="Traje verde petróleo de tres piezas">Teal three-piece suit</figcaption></figure>
+      </div>
+    </div>
     <div class="qa"><div class="q" data-en="Are there any colors to avoid?" data-es="¿Hay colores que deba evitar?">Are there any colors to avoid?</div>
       <div class="a" data-en="Anything outside shades of green and blue, including white, ivory, and cream." data-es="Cualquier color fuera de los tonos verdes y azules, incluyendo blanco, marfil y crema.">Anything outside shades of green and blue, including white, ivory, and cream.</div></div>
     <div class="qa"><div class="q" data-en="What will the weather be like?" data-es="¿Cómo estará el clima?">What will the weather be like?</div>
